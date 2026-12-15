@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; background: #F7F4D5; }
+    a { color: #0A3323; }
+    a:hover { color: #105666; }
+  
+    /* responsive */
+    @media (max-width: 1024px) { .r-g3 { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 760px) {
+      .r-head { padding: 20px !important; flex-wrap: wrap; gap: 12px; }
+      .r-nav { gap: 20px !important; }
+      .r-px { padding-left: 20px !important; padding-right: 20px !important; }
+      .r-g2, .r-g3 { grid-template-columns: 1fr !important; }
+      .r-bento { grid-template-columns: 1fr !important; grid-auto-rows: auto !important; gap: 16px !important; }
+      .r-bento > * { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/3; }
+      .r-stack { flex-direction: column !important; gap: 28px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
+      .r-stack > * { width: 100%; }
+      .r-ctext { padding: 0 !important; }
+      .r-wrap { white-space: normal !important; }
+      .r-hide { display: none !important; }
+      .r-home { height: auto !important; min-height: 100vh; }
+      .r-aside { width: 100% !important; margin-bottom: 0 !important; }
+      .r-main { min-width: 0 !important; padding: 36px 20px !important; }
+      .r-tile { min-height: 420px !important; }
+      .r-tall { min-height: 320px !important; }
+    }
+  
+    .ir-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+    .ir-grid > :first-child { grid-column: span 2; grid-row: span 2; }
+    @media (max-width: 760px) { .ir-grid { grid-template-columns: 1fr 1fr; } }
+    /* protect photos */
+    img, image-slot { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#F7F4D5; display:flex; flex-direction:column;">
+
+  <header class="r-head r-px" style="display:flex; align-items:center; justify-content:space-between; padding:36px 56px;">
+    <a href="Home.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:1px; text-decoration:none;">Alejandra Yábar</a>
+    <nav class="r-nav" style="display:flex; gap:40px;">
+      <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-bottom:1px solid #0A3323; padding-bottom:2px;">Portfolio</a>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Resume</a>
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Contact</a>
+    </nav>
+  </header>
+
+  <div class="r-px" style="padding:8px 56px 0;">
+    <a href="Interior-Residential.dc.html" style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:#D3968C;">&larr; Residential</a>
+  </div>
+
+  <div class="r-px" style="padding:40px 56px 64px; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box;">
+    <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#839958;">Residential</span>
+    <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(40px,6vw,80px); color:#0A3323; margin:16px 0 0; line-height:1;">{{ project.name }}</h1>
+    <p style="font-family:'Jost',sans-serif; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:#105666; margin:18px 0 0;">{{ project.place }} &middot; {{ project.year }}</p>
+    <div style="width:64px; height:1px; background:#D3968C; margin-top:28px;"></div>
+  </div>
+
+  <div class="r-px r-g3" style="flex:1; display:grid; grid-template-columns:1fr; gap:56px; padding:0 56px 80px; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box;">
+    <sc-for list="{{ project.rooms }}" as="r" hint-placeholder-count="2">
+      <div style="grid-column:1 / -1;">
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(26px,3vw,36px); color:#12313A; margin:0 0 20px; padding-top:20px; border-top:1px solid rgba(18,49,58,0.15);">{{ r.label }}</h2>
+        <div class="ir-grid">
+          <sc-for list="{{ r.shots }}" as="sh" hint-placeholder-count="4">
+            <image-slot id="ir-{{ sh.id }}" shape="rect" placeholder="Render" src="{{ sh.src }}" style="width:100%; aspect-ratio:3/2;"></image-slot>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <footer style="text-align:center; padding:28px; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:#105666;">
+    &copy; 2026 Alejandra Yábar
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { projectId: null };
+
+  componentDidMount() {
+    const params = new URLSearchParams(window.location.search);
+    this.setState({ projectId: params.get('project') || 'zg' });
+  }
+
+  renderVals() {
+    const S = (k, list) => list.map((src, n) => ({ id: k + '-' + (n + 1), src }));
+    const data = {
+      'zg': { name: 'ZG Residence', place: 'Los Sauces, Cusco', year: '2020', rooms: [
+        { id: 'zg', label: 'Living Room', shots: S('zg', ['photos/int/zg-1.jpg', 'photos/int/zg-2.jpg', 'photos/int/zg-3.jpg', 'photos/int/zg-4.jpg', 'photos/int/zg-5.jpg', 'photos/int/zg-6.jpg', 'photos/int/zg-7.jpg']) },
+      ] },
+      'ac-house': { name: 'A.C. House', place: 'Santa María, Cusco', year: '2020–2021', rooms: [
+        { id: 'ac-master', label: 'Master Bedroom', shots: S('ac-master', ['photos/int/ac-master-2.jpg', 'photos/int/ac-master-3.jpg', 'photos/int/ac-master-4.jpg', 'photos/int/ac-master-5.jpg', 'photos/int/ac-master-1.jpg']) },
+        { id: 'ac-rose', label: 'Rose Bedroom', shots: S('ac-rose', ['photos/int/ac-rose-1.jpg', 'photos/int/ac-rose-2.jpg', 'photos/int/ac-rose-3.jpg', 'photos/int/ac-rose-4.jpg', 'photos/int/ac-rose-5.jpg', 'photos/int/ac-rose-6.jpg']) },
+        { id: 'ac-renan', label: 'Renan Bedroom', shots: S('ac-renan', ['photos/int/ac-renan-1.jpg', 'photos/int/ac-renan-2.jpg', 'photos/int/ac-renan-3.jpg', 'photos/int/ac-renan-4.jpg']) },
+        { id: 'ac-jade', label: 'Jade Bedroom', shots: S('ac-jade', ['photos/int/ac-jade-1.jpg', 'photos/int/ac-jade-2.jpg', 'photos/int/ac-jade-3.jpg', 'photos/int/ac-jade-4.jpg']) },
+        { id: 'ac-dasha', label: 'Dasha Bedroom', shots: S('ac-dasha', ['photos/int/ac-dasha-1.jpg', 'photos/int/ac-dasha-2.jpg', 'photos/int/ac-dasha-3.jpg', 'photos/int/ac-dasha-4.jpg', 'photos/int/ac-dasha-5.jpg', 'photos/int/ac-dasha-6.jpg']) },
+      ] },
+      'cs502': { name: 'Project CS.502', place: 'Parque Industrial, Cusco', year: '2021', rooms: [
+        { id: 'cs502', label: 'FC Bedroom', shots: S('cs502', ['photos/int/cs502-1.jpg', 'photos/int/cs502-2.jpg', 'photos/int/cs502-3.jpg', 'photos/int/cs502-4.jpg', 'photos/int/cs502-5.jpg', 'photos/int/cs502-6.jpg']) },
+      ] },
+      'huyro': { name: 'Huyro Country House', place: 'Huyro, La Convención, Cusco', year: '2021', rooms: [
+        { id: 'huyro-arch', label: 'Architectural Design', shots: S('huyro-arch', ['photos/int/huyro-arch-1.jpg', 'photos/int/huyro-arch-2.jpg', 'photos/int/huyro-arch-3.jpg']) },
+        { id: 'huyro-bbq', label: 'Barbecue Area', shots: S('huyro-bbq', ['photos/int/huyro-bbq-1.jpg', 'photos/int/huyro-bbq-2.jpg', 'photos/int/huyro-bbq-3.jpg', 'photos/int/huyro-bbq-4.jpg', 'photos/int/huyro-bbq-5.jpg']) },
+        { id: 'huyro-common', label: 'Common Rooms', shots: S('huyro-common', ['photos/int/huyro-common-1.jpg', 'photos/int/huyro-common-2.jpg', 'photos/int/huyro-common-3.jpg', 'photos/int/huyro-common-4.jpg']) },
+      ] },
+      'triplex': { name: 'Triplex PN', place: 'Wanchaq, Cusco', year: '2021–2022', rooms: [
+        { id: 'triplex-main', label: 'Main Floor', shots: S('triplex-main', ['photos/int/triplex-main-1.jpg', 'photos/int/triplex-main-2.jpg', 'photos/int/triplex-main-3.jpg', 'photos/int/triplex-main-4.jpg', 'photos/int/triplex-main-5.jpg', 'photos/int/triplex-main-6.jpg']) },
+        { id: 'triplex-upper', label: 'Second & Third Floor', shots: S('triplex-upper', ['photos/int/triplex-upper-1.jpg', 'photos/int/triplex-upper-2.jpg', 'photos/int/triplex-upper-3.jpg', 'photos/int/triplex-upper-4.jpg', 'photos/int/triplex-upper-5.jpg', 'photos/int/triplex-upper-6.jpg']) },
+      ] },
+      'cc-dept': { name: 'CC Department', place: 'Velazco Astete, Cusco', year: '2022', rooms: [
+        { id: 'cc-living', label: 'Living & Dining', shots: S('cc-living', ['photos/int/cc-living-1.jpg', 'photos/int/cc-living-2.jpg', 'photos/int/cc-living-3.jpg', 'photos/int/cc-living-4.jpg', 'photos/int/cc-living-5.jpg', 'photos/int/cc-living-6.jpg']) },
+        { id: 'cc-kitchen', label: 'Kitchen', shots: S('cc-kitchen', ['photos/int/cc-kitchen-1.jpg', 'photos/int/cc-kitchen-2.jpg', 'photos/int/cc-kitchen-3.jpg', 'photos/int/cc-kitchen-4.jpg']) },
+        { id: 'cc-bedroom', label: 'Bedroom', shots: S('cc-bedroom', ['photos/int/cc-bedroom-1.jpg', 'photos/int/cc-bedroom-2.jpg', 'photos/int/cc-bedroom-3.jpg', 'photos/int/cc-bedroom-4.jpg', 'photos/int/cc-bedroom-5.jpg', 'photos/int/cc-bedroom-6.jpg']) },
+      ] },
+    };
+    return { project: data[this.state.projectId] || data['zg'] };
+  }
+}
+
+</script>
+</body>
+</html>

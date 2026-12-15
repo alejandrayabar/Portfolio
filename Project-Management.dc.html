@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Management — Alejandra Yábar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; background: #F7F4D5; }
+    html { scroll-behavior: smooth; }
+    a { color: #12313A; }
+    a:hover { color: #105666; }
+    .pm-wrap { max-width: 1320px; margin: 0 auto; width: 100%; box-sizing: border-box; padding-left: clamp(20px, 5vw, 64px); padding-right: clamp(20px, 5vw, 64px); }
+    .pm-card { text-decoration: none; display: flex; flex-direction: column; }
+    .pm-card image-slot { filter: brightness(0.82) saturate(0.85); transition: filter 0.6s ease, transform 0.8s ease; }
+    .pm-card:hover image-slot { filter: none; transform: scale(1.03); }
+    .pm-tint { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.6s ease; }
+    .pm-card:hover .pm-tint { opacity: 0 !important; }
+    .pm-card:hover .pm-cta { color: #105666; border-color: #105666; }
+    .pm-chip { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 10px 18px; cursor: pointer; border: 1px solid rgba(18,49,58,0.25); background: transparent; color: #12313A; transition: all 0.25s ease; }
+    .pm-chip:hover { border-color: #105666; color: #105666; }
+    .pm-chip-on { background: #105666; border-color: #105666; color: #F7F4D5; }
+    .pm-chip-on:hover { color: #F7F4D5; }
+    .pm-featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+    .pm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 40px; }
+    .pm-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: end; }
+    .pm-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1024px) {
+      .pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pm-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+    }
+    @media (max-width: 760px) {
+      .r-head { padding: 20px !important; flex-wrap: wrap; gap: 12px; }
+      .r-nav { gap: 20px !important; }
+      .pm-hero, .pm-featured, .pm-grid, .pm-steps { grid-template-columns: 1fr; }
+      .pm-grid { gap: 56px; }
+      .pm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+      .pm-stats > div { border-left: none !important; padding-left: 0 !important; }
+    }
+  
+    /* protect photos */
+    img, image-slot { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#F7F4D5; display:flex; flex-direction:column;">
+
+  <header class="r-head" style="display:flex; align-items:center; justify-content:space-between; padding:36px clamp(20px,5vw,64px);">
+    <a href="Home.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:1px; text-decoration:none;">Alejandra Yábar</a>
+    <nav class="r-nav" style="display:flex; gap:40px;">
+      <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-bottom:1px solid #12313A; padding-bottom:2px;">Portfolio</a>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;">Resume</a>
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="pm-wrap" style="padding-top:16px; padding-bottom:56px;">
+    <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:#105666;">&larr; Portfolio</a>
+    <div class="pm-hero" style="margin-top:40px;">
+      <div>
+        <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#105666;">01 &nbsp;·&nbsp; Project Management</span>
+        <h1 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(52px,7.5vw,112px); color:#12313A; margin:20px 0 0; line-height:0.95; letter-spacing:-1px;">Luxury retail,<br><em style="font-weight:400; color:#105666;">delivered.</em></h1>
+        <p style="font-family:'Jost',sans-serif; font-size:16px; line-height:1.75; color:#12313A; max-width:480px; margin:32px 0 0; opacity:0.8;">I manage the build and installation of retail spaces for global beauty and fashion houses, from the first drawing to the finished store floor.</p>
+        <a href="#work" style="display:inline-flex; align-items:center; gap:14px; margin-top:40px; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2.5px; text-transform:uppercase; text-decoration:none; color:#12313A; padding-bottom:6px; border-bottom:1px solid #D3968C;">View the work <span style="font-size:14px;">&darr;</span></a>
+      </div>
+      <div style="position:relative; pointer-events:none; user-select:none;">
+        <img src="photos/ghs-1.jpg" alt="Gucci Beauty space at Macy's Herald Square" draggable="false" style="display:block; width:100%; aspect-ratio:4/5; object-fit:cover; filter:brightness(0.92) saturate(0.85);">
+        <div style="position:absolute; inset:0; background:#105666; mix-blend-mode:color; opacity:0.55;"></div>
+        <span style="position:absolute; left:-1px; bottom:20px; background:#F7F4D5; padding:10px 16px 10px 0; font-family:'Jost',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#12313A;">Gucci Beauty · Macy’s Herald Square</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <section class="pm-wrap" style="padding-bottom:64px;">
+    <div class="pm-stats" style="border-top:1px solid rgba(18,49,58,0.18); border-bottom:1px solid rgba(18,49,58,0.18); padding:32px 0;">
+      <div style="padding-right:24px;">
+        <span style="display:block; font-family:'Cormorant Garamond',serif; font-size:clamp(40px,4.5vw,60px); line-height:1; color:#105666;">10+</span>
+        <span style="display:block; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#12313A; opacity:0.75; margin-top:10px;">Concurrent projects</span>
+      </div>
+      <div style="padding:0 24px; border-left:1px solid rgba(18,49,58,0.12);">
+        <span style="display:block; font-family:'Cormorant Garamond',serif; font-size:clamp(40px,4.5vw,60px); line-height:1; color:#105666;">50+</span>
+        <span style="display:block; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#12313A; opacity:0.75; margin-top:10px;">Installations a year</span>
+      </div>
+      <div style="padding:0 24px; border-left:1px solid rgba(18,49,58,0.12);">
+        <span style="display:block; font-family:'Cormorant Garamond',serif; font-size:clamp(40px,4.5vw,60px); line-height:1; color:#105666;">95%+</span>
+        <span style="display:block; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#12313A; opacity:0.75; margin-top:10px;">On time &amp; on budget</span>
+      </div>
+      <div style="padding-left:24px; border-left:1px solid rgba(18,49,58,0.12);">
+        <span style="display:block; font-family:'Cormorant Garamond',serif; font-size:clamp(40px,4.5vw,60px); line-height:1; color:#105666;">15+</span>
+        <span style="display:block; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#12313A; opacity:0.75; margin-top:10px;">Vendor &amp; install partners</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section style="background:#105666; padding:44px 0;">
+    <div class="pm-wrap" style="display:flex; align-items:center; justify-content:space-between; gap:20px 40px; flex-wrap:wrap;">
+      <span style="font-family:'Jost',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#F7F4D5; opacity:0.7;">Delivered for</span>
+      <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2vw,24px); letter-spacing:2px; color:#F7F4D5;">GUCCI</span>
+      <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2vw,24px); letter-spacing:2px; color:#F7F4D5;">DOLCE &amp; GABBANA</span>
+      <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2vw,24px); letter-spacing:2px; color:#F7F4D5;">BURBERRY</span>
+      <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2vw,24px); letter-spacing:2px; color:#F7F4D5;">MARC JACOBS</span>
+      <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2vw,24px); letter-spacing:2px; color:#F7F4D5;">CAROLINA HERRERA</span>
+      <span style="font-family:'Cormorant Garamond',serif; font-size:clamp(18px,2vw,24px); letter-spacing:2px; color:#F7F4D5;">ACQUA DI PARMA</span>
+    </div>
+  </section>
+
+  <!-- How I deliver -->
+  <section style="background:#EDE8C3; padding:72px 0;">
+    <div class="pm-wrap">
+      <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#105666;">How I Deliver</span>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(34px,4vw,52px); color:#12313A; margin:12px 0 48px; line-height:1.1; max-width:720px;">One disciplined process, from the client’s design to the store floor.</h2>
+      <div class="pm-steps">
+        <div style="padding-right:32px;">
+          <div style="display:flex; align-items:center; gap:14px;"><span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#105666;">01</span><span style="flex:1; height:1px; background:rgba(16,86,102,0.35);"></span></div>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; color:#12313A; margin:20px 0 10px;">Drawings &amp; approvals</h3>
+          <p style="font-family:'Jost',sans-serif; font-size:14px; line-height:1.75; color:#12313A; opacity:0.8; margin:0;">Every build drawing checked against the design and specifications before client approval.</p>
+        </div>
+        <div style="padding-right:32px;">
+          <div style="display:flex; align-items:center; gap:14px;"><span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#105666;">02</span><span style="flex:1; height:1px; background:rgba(16,86,102,0.35);"></span></div>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; color:#12313A; margin:20px 0 10px;">Materials &amp; vendors</h3>
+          <p style="font-family:'Jost',sans-serif; font-size:14px; line-height:1.75; color:#12313A; opacity:0.8; margin:0;">Materials ordered to spec and vendors lined up, so production starts the day drawings are signed.</p>
+        </div>
+        <div style="padding-right:32px;">
+          <div style="display:flex; align-items:center; gap:14px;"><span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#105666;">03</span><span style="flex:1; height:1px; background:rgba(16,86,102,0.35);"></span></div>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; color:#12313A; margin:20px 0 10px;">Quality control</h3>
+          <p style="font-family:'Jost',sans-serif; font-size:14px; line-height:1.75; color:#12313A; opacity:0.8; margin:0;">Build quality checked in the shop, so issues never reach the store floor.</p>
+        </div>
+        <div style="padding-right:32px;">
+          <div style="display:flex; align-items:center; gap:14px;"><span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#105666;">04</span><span style="flex:1; height:1px; background:rgba(16,86,102,0.35);"></span></div>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; color:#12313A; margin:20px 0 10px;">Install &amp; close-out</h3>
+          <p style="font-family:'Jost',sans-serif; font-size:14px; line-height:1.75; color:#12313A; opacity:0.8; margin:0;">Installation overseen on site, with post-install fixes managed through to sign-off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="pm-wrap" style="padding-top:80px; padding-bottom:32px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(38px,4.5vw,60px); color:#12313A; margin:0; line-height:1;">Selected work</h2>
+      </div>
+      <div role="group" aria-label="Filter projects" style="display:flex; flex-wrap:wrap; gap:8px;">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+          <sc-if value="{{ f.on }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="pm-chip pm-chip-on" aria-pressed="true" onClick="{{ f.pick }}">{{ f.label }}</button>
+          </sc-if>
+          <sc-if value="{{ f.off }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="pm-chip" aria-pressed="false" onClick="{{ f.pick }}">{{ f.label }}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured project -->
+  <section class="pm-wrap" style="padding-top:32px; padding-bottom:72px;">
+    <a class="pm-card pm-featured" href="Project-Management-Brand.dc.html?brand={{ feat.id }}">
+      <div style="position:relative; overflow:hidden;">
+        <image-slot id="pm-feature-{{ feat.id }}" shape="rect" placeholder="Project photo" src="{{ feat.wide }}" style="width:100%; aspect-ratio:3/2;"></image-slot>
+        <div class="pm-tint" style="background:#105666; mix-blend-mode:color; opacity:0.75;"></div>
+        <div class="pm-tint" style="background:rgba(16,86,102,0.2);"></div>
+      </div>
+      <div>
+        <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#105666;">{{ feat.index }} — Featured</span>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(36px,4vw,56px); color:#12313A; margin:14px 0 0; line-height:1.02;">{{ feat.name }}</h3>
+        <p style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#105666; margin:16px 0 0;">{{ feat.store }}</p>
+        <p style="font-family:'Jost',sans-serif; font-size:15px; line-height:1.75; color:#12313A; opacity:0.8; margin:24px 0 0; max-width:440px;">{{ feat.blurb }}</p>
+        <p style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#12313A; opacity:0.6; margin:24px 0 0;">{{ feat.type }} &nbsp;·&nbsp; {{ feat.year }}</p>
+        <span class="pm-cta" style="display:inline-flex; align-items:center; gap:10px; margin-top:32px; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#12313A; padding-bottom:5px; border-bottom:1px solid #D3968C; transition:all 0.3s ease;">View project <span style="font-size:13px;">&#8594;</span></span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Grid -->
+  <section class="pm-wrap" style="padding-bottom:72px;">
+    <div class="pm-grid">
+      <sc-for list="{{ rest }}" as="b" hint-placeholder-count="6">
+        <a class="pm-card" href="Project-Management-Brand.dc.html?brand={{ b.id }}">
+          <div style="position:relative; overflow:hidden;">
+            <image-slot id="pm-cover-{{ b.id }}" shape="rect" placeholder="Project photo" src="{{ b.cover }}" style="width:100%; aspect-ratio:4/5;"></image-slot>
+            <div class="pm-tint" style="background:#105666; mix-blend-mode:color; opacity:0.75;"></div>
+            <div class="pm-tint" style="background:rgba(16,86,102,0.2);"></div>
+          </div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-top:22px; padding-top:16px; border-top:1px solid rgba(18,49,58,0.15);">
+            <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; color:#105666;">{{ b.index }}</span>
+            <span style="font-family:'Jost',sans-serif; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:#12313A; opacity:0.6;">{{ b.type }} · {{ b.year }}</span>
+          </div>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:28px; color:#12313A; margin:10px 0 0; line-height:1.1;">{{ b.name }}</h3>
+          <p style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#105666; margin:8px 0 0;">{{ b.store }}</p>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="pm-wrap" style="padding-top:64px; padding-bottom:72px; text-align:center; border-top:1px solid rgba(18,49,58,0.12);">
+    <h2 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(36px,4.5vw,60px); color:#12313A; margin:0; line-height:1.1;">Let’s build the next one.</h2>
+    <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:40px;">
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:#F7F4D5; background:#105666; padding:16px 28px;">Get in touch</a>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:#12313A; border:1px solid rgba(18,49,58,0.35); padding:15px 28px;">View resume</a>
+    </div>
+  </section>
+
+  <footer style="text-align:center; padding:28px; border-top:1px solid rgba(18,49,58,0.12); font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:#105666;">
+    &copy; 2026 Alejandra Yábar
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { filter: 'all' };
+
+  renderVals() {
+    const all = [
+      { id: 'gucci-hs', cover: 'photos/ghs-card.jpg', wide: 'photos/ghs-hero.jpg', store: 'Macy’s Herald Square, New York', name: 'Gucci Beauty', cat: 'store', type: 'Store build', year: '2025', blurb: 'A complete Gucci Beauty department on the main floor of Macy’s flagship: fragrance and makeup counters, a vanity, a gift wall and The Alchemist’s Garden.' },
+      { id: 'mj-hs', cover: 'photos/mj-hs-1.jpg', wide: 'photos/mj-hs-hero.jpg', store: 'Macy’s Herald Square, New York', name: 'Marc Jacobs', cat: 'store', type: 'Store build', year: '2026', blurb: '' },
+      { id: 'ch', cover: 'photos/ch-scp-n2.jpg', wide: 'photos/ch-scp-n1.jpg', store: 'Macy’s South Coast Plaza', name: 'Carolina Herrera', cat: 'store', type: 'Store build', year: '2026', blurb: '' },
+      { id: 'dg', cover: 'photos/dg-fv-1.jpg', wide: 'photos/dg-fv-p6.jpg', store: 'Macy’s Fashion Valley, San Diego', name: 'Dolce & Gabbana', cat: 'store', type: 'Store build', year: '2026', blurb: 'A full Dolce & Gabbana Beauty space with fragrance and makeup walls, counters and cash wrap, installed over three days.' },
+      { id: 'adp', cover: 'photos/adp-2.jpg', wide: 'photos/adp-hero.jpg', store: 'Neiman Marcus Coral Gables', name: 'Acqua di Parma', cat: 'store', type: 'Store build', year: '2026', blurb: '' },
+      { id: 'dg-ls', cover: 'photos/dg-ls-1.jpg', wide: 'photos/dg-ls-hero.jpg', store: 'Macy’s Lenox Square, Atlanta', name: 'Dolce & Gabbana', cat: 'store', type: 'Store build', year: '2026', blurb: '' },
+      { id: 'ch-wb', cover: 'photos/ch-wb-1.jpg', wide: 'photos/ch-wb-hero.jpg', store: 'Macy’s Willowbrook, Houston', name: 'Carolina Herrera', cat: 'store', type: 'Store build', year: '2026', blurb: '' },
+      { id: 'mj', cover: 'photos/mj-jfk-1.jpg', wide: 'photos/mj-jfk-2.jpg', store: 'JFK Airport, Terminal 6', name: 'Marc Jacobs', cat: 'travel', type: 'Travel retail', year: '2026', blurb: '' },
+      { id: 'dg-yyz', cover: 'photos/dg-yyz-1.jpg', wide: 'photos/dg-yyz-hero.jpg', store: 'Toronto Pearson, CAT K', name: 'Dolce & Gabbana', cat: 'travel', type: 'Travel retail', year: '2026', blurb: '' },
+      { id: 'bher', cover: 'photos/bher-chinook-1.jpg', wide: 'photos/bher-edm-1.jpg', store: 'Sephora · 5 stores, Canada', name: 'Burberry Her', cat: 'rollout', type: 'Multi-store rollout', year: '2026', blurb: '' },
+      { id: 'bby', cover: 'photos/bby-trolley.jpg', wide: 'photos/bby-yorkdale.jpg', store: 'Sephora · 6 stores, Canada', name: 'Burberry Goddess', cat: 'rollout', type: 'Multi-store rollout', year: '2025', blurb: '' },
+      { id: 'gucci', cover: 'photos/gucci-card.jpg', wide: 'photos/gucci-hero.jpg', store: 'Sephora Conference, Montreal', name: 'Gucci Flora', cat: 'event', type: 'Brand activation', year: '2025', blurb: '' },
+      { id: 'coty-sdm', cover: 'photos/sdm-card.jpg', wide: 'photos/sdm-hero.jpg', store: 'Shoppers Drug Mart Conference', name: 'Coty Prestige Canada', cat: 'event', type: 'Brand activation', year: '2024–25', blurb: '' },
+    ].map((b, i) => ({ ...b, index: String(i + 1).padStart(2, '0') }));
+
+    const defs = [
+      { key: 'all', label: 'All' },
+      { key: 'store', label: 'Store builds' },
+      { key: 'travel', label: 'Travel retail' },
+      { key: 'rollout', label: 'Rollouts' },
+      { key: 'event', label: 'Activations' },
+    ];
+    const current = this.state.filter;
+    const shown = current === 'all' ? all : all.filter((b) => b.cat === current);
+    const featRaw = shown[0] || all[0];
+    const feat = { ...featRaw, blurb: featRaw.blurb || `${featRaw.type} for ${featRaw.name} at ${featRaw.store}, managed from build drawings and client approval through fabrication, installation and close-out.` };
+
+    return {
+      filters: defs.map((d) => ({
+        label: d.label,
+        on: d.key === current,
+        off: d.key !== current,
+        pick: () => this.setState({ filter: d.key }),
+      })),
+      feat,
+      rest: shown.slice(1),
+    };
+  }
+}
+</script>
+</body>
+</html>

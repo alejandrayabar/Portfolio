@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #F7F4D5; }
+    a { color: #0A3323; }
+    a:hover { color: #105666; }
+  
+    /* responsive */
+    @media (max-width: 1024px) { .r-g3 { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 760px) {
+      .r-head { padding: 20px !important; flex-wrap: wrap; gap: 12px; }
+      .r-nav { gap: 20px !important; }
+      .r-px { padding-left: 20px !important; padding-right: 20px !important; }
+      .r-g2, .r-g3 { grid-template-columns: 1fr !important; }
+      .r-bento { grid-template-columns: 1fr !important; grid-auto-rows: auto !important; gap: 16px !important; }
+      .r-bento > * { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/3; }
+      .r-stack { flex-direction: column !important; gap: 28px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
+      .r-stack > * { width: 100%; }
+      .r-ctext { padding: 0 !important; }
+      .r-wrap { white-space: normal !important; }
+      .r-hide { display: none !important; }
+      .r-home { height: auto !important; min-height: 100vh; }
+      .r-aside { width: 100% !important; margin-bottom: 0 !important; }
+      .r-main { min-width: 0 !important; padding: 36px 20px !important; }
+      .r-tile { min-height: 420px !important; }
+      .r-tall { min-height: 320px !important; }
+    }
+  
+    /* protect photos */
+    img, image-slot { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#F7F4D5; display:flex; flex-direction:column;">
+
+  <header class="r-head r-px" style="display:flex; align-items:center; justify-content:space-between; padding:36px 56px;">
+    <a href="Home.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:1px; text-decoration:none;">Alejandra Yábar</a>
+    <nav class="r-nav" style="display:flex; gap:40px;">
+      <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Portfolio</a>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Resume</a>
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-bottom:1px solid #0A3323; padding-bottom:2px;">Contact</a>
+    </nav>
+  </header>
+
+  <div style="flex:1; display:flex; flex-wrap:wrap;">
+
+    <div class="r-px" style="flex:0.95 1 340px; background:#0A3323; display:flex; flex-direction:column; justify-content:center; padding:100px 48px 100px 56px; box-sizing:border-box;">
+      <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#839958; margin-bottom:28px;">Contact</span>
+      <h1 class="r-wrap" style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(38px,4.4vw,62px); line-height:1.15; color:#F7F4D5; margin:0 0 32px; white-space:nowrap;">Design with purpose.<br>Execute with precision.</h1>
+      <div style="width:56px; height:1px; background:#D3968C; margin-bottom:24px;"></div>
+      <p style="font-family:'Jost',sans-serif; font-size:14px; letter-spacing:0.3px; color:#F7F4D5; opacity:0.75; margin:0;">Based in Toronto, Canada.</p>
+    </div>
+
+    <div class="r-px" style="flex:1.05 1 380px; display:flex; flex-direction:column; justify-content:center; padding:80px 72px; box-sizing:border-box;">
+      <div style="margin-bottom:36px;">
+        <span style="display:block; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#839958; margin-bottom:14px;">Email</span>
+        <a href="mailto:alejandrayabar96@gmail.com" style="font-family:'Cormorant Garamond',serif; font-size:clamp(19px,2vw,24px); color:#0A3323; text-decoration:none;" style-hover="color:#D3968C;">alejandrayabar96@gmail.com</a>
+      </div>
+      <div>
+        <span style="display:block; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#839958; margin-bottom:14px;">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/alejandrayabar/" style="font-family:'Cormorant Garamond',serif; font-size:clamp(19px,2vw,24px); color:#0A3323; text-decoration:none;" style-hover="color:#D3968C;">Alejandra Yabar</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer style="text-align:center; padding:28px; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:#105666;">
+    &copy; 2026 Alejandra Yábar
+  </footer>
+</div>
+
+</x-dc>
+</body>
+</html>

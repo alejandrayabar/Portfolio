@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #0A3323; }
+    a { color: #F7F4D5; }
+    a:hover { color: #D3968C; }
+  
+    /* responsive */
+    @media (max-width: 1024px) { .r-g3 { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 760px) {
+      .r-head { padding: 20px !important; flex-wrap: wrap; gap: 12px; }
+      .r-nav { gap: 20px !important; }
+      .r-px { padding-left: 20px !important; padding-right: 20px !important; }
+      .r-g2, .r-g3 { grid-template-columns: 1fr !important; }
+      .r-bento { grid-template-columns: 1fr !important; grid-auto-rows: auto !important; gap: 16px !important; }
+      .r-bento > * { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/3; }
+      .r-stack { flex-direction: column !important; gap: 28px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
+      .r-stack > * { width: 100%; }
+      .r-ctext { padding: 0 !important; }
+      .r-wrap { white-space: normal !important; }
+      .r-hide { display: none !important; }
+      .r-home { height: auto !important; min-height: 100vh; }
+      .r-aside { width: 100% !important; margin-bottom: 0 !important; }
+      .r-main { min-width: 0 !important; padding: 36px 20px !important; }
+      .r-tile { min-height: 420px !important; }
+      .r-tall { min-height: 320px !important; }
+    }
+  
+    /* protect photos */
+    img, image-slot { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+  </style>
+</helmet>
+
+<div class="r-home" style="height:100vh; width:100%; position:relative; overflow:hidden; background:#0A3323; display:flex; flex-direction:column; box-sizing:border-box;">
+
+  <header class="r-head r-px" style="display:flex; align-items:center; justify-content:flex-end; padding:36px 56px; border-bottom:1px solid rgba(247,244,213,0.14);">
+    <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#F7F4D5; opacity:0.85;">Toronto, ON</span>
+  </header>
+
+  <div style="flex:1; display:flex; min-height:0;">
+    <div class="r-px" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 96px;">
+      <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#839958;">Interior Design • Brand Execution • Project Management</span>
+      <div style="width:120px; height:1px; background:#D3968C; margin:24px 0 28px;"></div>
+      <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(56px,9vw,158px); line-height:0.95; letter-spacing:-1.5px; color:#F7F4D5; margin:0;">Alejandra<br>Yábar</h1>
+      <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:clamp(18px,2vw,26px); color:#F7F4D5; opacity:0.9; margin:32px 0 0; max-width:600px; line-height:1.35;">Spaces designed with intention. Projects delivered with precision.</p>
+    </div>
+
+    <div class="r-hide" style="width:120px; flex-shrink:0; border-left:1px solid rgba(247,244,213,0.14);"></div>
+  </div>
+
+  <div class="r-px" style="border-top:1px solid rgba(247,244,213,0.14); padding:28px 56px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+      <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; padding-bottom:4px; border-bottom:1px solid #F7F4D5; color:#F7F4D5;">Portfolio</a>
+      <span style="color:#D3968C; font-size:13px;">•</span>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; padding-bottom:4px; border-bottom:1px solid #F7F4D5; color:#F7F4D5;">Resume</a>
+      <span style="color:#D3968C; font-size:13px;">•</span>
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; padding-bottom:4px; border-bottom:1px solid #F7F4D5; color:#F7F4D5;">Contact</a>
+    </div>
+    <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:#F7F4D5; opacity:0.5;">© 2026 Alejandra Yábar</span>
+  </div>
+</div>
+
+</x-dc>
+</body>
+</html>

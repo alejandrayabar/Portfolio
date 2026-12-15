@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; background: #F7F4D5; }
+    a { color: #0A3323; }
+    a:hover { color: #105666; }
+  
+    /* responsive */
+    @media (max-width: 1024px) { .r-g3 { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 760px) {
+      .r-head { padding: 20px !important; flex-wrap: wrap; gap: 12px; }
+      .r-nav { gap: 20px !important; }
+      .r-px { padding-left: 20px !important; padding-right: 20px !important; }
+      .r-g2, .r-g3 { grid-template-columns: 1fr !important; }
+      .r-bento { grid-template-columns: 1fr !important; grid-auto-rows: auto !important; gap: 16px !important; }
+      .r-bento > * { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/3; }
+      .r-stack { flex-direction: column !important; gap: 28px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
+      .r-stack > * { width: 100%; }
+      .r-ctext { padding: 0 !important; }
+      .r-wrap { white-space: normal !important; }
+      .r-hide { display: none !important; }
+      .r-home { height: auto !important; min-height: 100vh; }
+      .r-aside { width: 100% !important; margin-bottom: 0 !important; }
+      .r-main { min-width: 0 !important; padding: 36px 20px !important; }
+      .r-tile { min-height: 420px !important; }
+      .r-tall { min-height: 320px !important; }
+    }
+  
+    /* protect photos */
+    /* resume mobile */
+    @media (max-width: 760px) {
+      #resume-photo { width: 132px !important; height: 160px !important; margin-top: 0 !important; }
+      .r-aside { padding: 32px 20px !important; }
+      .r-aside h1 { font-size: 30px !important; margin-top: 16px !important; }
+      .r-aside a[download] { margin-bottom: 8px !important; }
+      .rs-soft { display: none !important; }
+      .rs-edu li:nth-child(n+4) { display: none; }
+      .rs-skills > div { display: block !important; line-height: 1.9; }
+      .rs-skills sc-for { display: contents; }
+      .rs-skills span { display: inline !important; padding: 0 !important; border: 0 !important; font-size: 13px !important; }
+      .rs-skills span:not(:last-of-type)::after { content: "  ·  "; white-space: pre; color: #D3968C; }
+      .rs-sum { font-size: 14px !important; line-height: 1.65 !important; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+      .rs-desc { display: none !important; }
+      .r-main ul li:nth-child(n+3) { display: none; }
+      .r-main ul { font-size: 14px !important; line-height: 1.6 !important; }
+      .r-main p[style*="font-size:28px"] { font-size: 22px !important; }
+      .r-main section { margin-bottom: 32px !important; }
+    }
+    img, image-slot { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#F7F4D5; display:flex; flex-direction:column;">
+
+  <header class="r-head r-px" style="display:flex; align-items:center; justify-content:space-between; padding:36px 56px;">
+    <a href="Home.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:1px; text-decoration:none;">Alejandra Yábar</a>
+    <nav class="r-nav" style="display:flex; gap:40px;">
+      <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Portfolio</a>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-bottom:1px solid #0A3323; padding-bottom:2px;">Resume</a>
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Contact</a>
+    </nav>
+  </header>
+
+  <div style="flex:1; display:flex; flex-wrap:wrap; max-width:1240px; margin:0 auto; width:100%; box-sizing:border-box;">
+
+    
+
+    <aside class="r-aside" style="width:320px; flex-shrink:0; margin-bottom:90px; background:#0A3323; padding:48px 36px; display:flex; flex-direction:column; gap:8px; box-sizing:border-box;">
+      
+      <image-slot id="resume-photo" shape="rect" placeholder="Your photo" src="photos/resume-photo.jpg" style="width: 308px; aspect-ratio: 1/1; margin-top: -12px; height: 370px"></image-slot><h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:36px; color:#F7F4D5; margin:24px 0 4px;">Alejandra Yábar</h1>
+      <p style="font-family:'Jost',sans-serif; font-size:13px; color:#D3968C; margin:0 0 24px; line-height:1.5;">Project Manager — Luxury Retail &amp; Brand Execution</p>
+
+      <div style="border-top:1px solid rgba(247,244,213,0.15); padding-top:20px; margin-bottom:24px;">
+        <p style="font-family:'Jost',sans-serif; font-size:12px; color:#F7F4D5; opacity:0.75; margin:0 0 8px; letter-spacing:0.3px;">Toronto, ON</p>
+        <p style="font-family:'Jost',sans-serif; font-size:12px; color:#F7F4D5; opacity:0.75; margin:0 0 8px; letter-spacing:0.3px;">416-771-4666</p>
+        <p style="font-family:'Jost',sans-serif; font-size:12px; color:#F7F4D5; opacity:0.75; margin:0 0 8px; letter-spacing:0.3px;">alejandrayabar96@gmail.com</p>
+        <p style="font-family:'Jost',sans-serif; font-size:12px; color:#F7F4D5; opacity:0.75; margin:0; letter-spacing:0.3px;">linkedin.com/in/alejandrayabar</p>
+      </div>
+
+      <a href="Alejandra-Yabar-Resume.pdf" download="" style="display:block; text-align:center; font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:#0A3323; background:#D3968C; padding:14px 20px; margin-bottom:32px;" style-hover="background:#F7F4D5;">Download Resume</a>
+
+      <div class="rs-edu" style="border-top:1px solid rgba(247,244,213,0.15); padding-top:24px; margin-bottom:24px;">
+        <h2 style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#839958; margin:0 0 16px;">Education &amp; Credentials</h2>
+        <ul style="font-family:'Jost',sans-serif; font-size:12px; line-height:1.7; color:#F7F4D5; opacity:0.85; margin:0; padding-left:16px;">
+          <li>Bachelor of Arts – Professional Interior Design, Peruvian University of Applied Sciences, 2018</li>
+          <li>INSIDE LVMH Certificate – Creation &amp; Branding, Retail &amp; Customer Experience, LVMH (Online), Jul 2025</li>
+          <li>Ontario College Graduate Certificate – Creative Industries Management, Sheridan College, 2024</li>
+          <li>Customer Experience Management Certificate, Peruvian University of Applied Sciences, 2023</li>
+          <li>Digital Marketing &amp; Google Ads Certificate, Google, JA Américas, 2022</li>
+          <li>Social Media Management Certificate, Peruvian University of Applied Sciences, 2019</li>
+        </ul>
+      </div>
+
+      <div class="rs-soft" style="border-top:1px solid rgba(247,244,213,0.15); padding-top:24px; margin-bottom:24px;">
+        <h2 style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#839958; margin:0 0 16px;">Software Proficiency</h2>
+        <div style="display:flex; flex-direction:column; gap:10px; font-family:'Jost',sans-serif; font-size:12px; color:#F7F4D5; opacity:0.85; line-height:1.6;">
+          <p style="margin:0;"><strong>Project Management:</strong> Asana, Trello, Microsoft Teams, Smartsheets</p>
+          <p style="margin:0;"><strong>Creative Tools:</strong> Adobe Creative Suite (Illustrator, Photoshop, InDesign), Figma</p>
+          <p style="margin:0;"><strong>Design Tools:</strong> AutoCAD, Revit, SketchUp, 3D Max + Vray</p>
+          <p style="margin:0;"><strong>Microsoft Office:</strong> Excel, PowerPoint, Word, Outlook</p>
+        </div>
+      </div>
+
+      <div class="rs-skills" style="border-top:1px solid rgba(247,244,213,0.15); padding-top:24px;">
+        <h2 style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#839958; margin:0 0 16px;">Skills</h2>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <sc-for list="{{ skills }}" as="s" hint-placeholder-count="15">
+            <span style="font-family:'Jost',sans-serif; font-size:12px; color:#F7F4D5; opacity:0.85; letter-spacing:0.3px; padding-bottom:14px; border-bottom:1px solid rgba(247,244,213,0.15);">{{ s }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </aside><main class="r-main" style="flex:1; min-width:320px; padding:48px 48px 48px; box-sizing:border-box;">
+
+      <section style="padding-bottom: 48px; border-bottom: 1px solid rgba(10,51,35,0.12); margin-bottom: 48px">
+        <span style="display:inline-block; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#F7F4D5; background:#0A3323; padding:7px 16px; margin-bottom:18px;">Professional Summary</span>
+        <p class="rs-sum" style="font-family:'Jost',sans-serif; font-size:15px; line-height:1.8; color:#0A3323; margin:0;">Project Manager with 7+ years of experience across marketing, brand execution, and customer experience, including experience in luxury retail and beauty brand execution. Experienced in managing project intake, optimizing workflows, aligning cross-functional stakeholders, and ensuring on-time delivery of campaign assets. Client-facing leader skilled in stakeholder alignment, budget oversight, and multi-market execution across creative, graphic, and experiential disciplines, supported by a strong understanding of creative processes across graphic, spatial, and experiential disciplines. Bilingual (English and Spanish).</p>
+      </section>
+
+      <section style="padding-bottom:48px; border-bottom:1px solid rgba(10,51,35,0.12); margin-bottom:48px;">
+        <span style="display:inline-block; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#F7F4D5; background:#0A3323; padding:7px 16px; margin-bottom:28px;">Work Experience</span>
+
+        <div style="margin-bottom:36px; border-left:3px solid #105666; padding-left:24px;">
+          <p style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:28px; color:#0A3323; letter-spacing:0px; margin:0 0 6px;">Piddi Design — Mississauga, ON, CA</p>
+          <p class="rs-desc" style="font-family:'Jost',sans-serif; font-size:13px; font-style:italic; color:#D3968C; margin:0 0 16px;">Luxury retail store fixtures and visual merchandising solutions</p>
+
+          <div style="margin-bottom:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+              <h3 style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:21px; color:#105666; margin:0;">Project Manager – Luxury Retail &amp; Brand Execution</h3>
+              <span style="font-family:'Jost',sans-serif; font-size:12px; color:#105666;">Oct 2025 – Present</span>
+            </div>
+            <ul style="font-family:'Jost',sans-serif; font-size:14.5px; line-height:1.75; color:#0A3323; margin:10px 0 0; padding-left:20px;">
+              <li><strong>Portfolio management</strong> - Lead retail design and brand execution projects for global luxury beauty and fashion brands, including Dolce &amp; Gabbana, Coty Prestige, Marc Jacobs, Carolina Herrera, SK-II, and Amouage, across North America, overseeing 10+ concurrent projects valued at US$60K–350K+ each.</li>
+              <li><strong>Project planning &amp; execution</strong> - Develop cost estimates and project plans, aligning scope, timelines, and resources to deliver 95%+ of projects on time and within budget while reducing execution delays by 30%.</li>
+              <li><strong>Client &amp; stakeholder management</strong> - Serve as the primary client-facing lead across 5–8 concurrent projects, driving stakeholder alignment, managing approvals, and ensuring seamless communication throughout project lifecycles.</li>
+              <li><strong>Cross-functional team leadership</strong> – Coordinate cross-functional creative and production teams to execute campaign assets and brand rollouts with operational consistency and brand integrity.</li>
+              <li><strong>Vendor &amp; logistics management</strong> – Oversee vendor negotiations and logistics planning, managing relationships with 15+ partners and executing 50+ multi-location installations annually, achieving 18–30% cost savings.</li>
+              <li><strong>Resource &amp; workflow optimization</strong> – Manage project intake, assess requirements, allocate resources, and negotiate timelines to maintain workflow visibility and efficiency.</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+              <h3 style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:21px; color:#105666; margin:0;">Interior Designer</h3>
+              <span style="font-family:'Jost',sans-serif; font-size:12px; color:#105666;">Jun 2025 – Sep 2025</span>
+            </div>
+            <ul style="font-family:'Jost',sans-serif; font-size:14.5px; line-height:1.75; color:#0A3323; margin:10px 0 0; padding-left:20px;">
+              <li><strong>Retail display design</strong> – Developed and executed 8+ retail display concepts aligned with brand guidelines for luxury and beauty clients across North America.</li>
+              <li><strong>Client collaboration &amp; presentations</strong> - Participated in weekly client meetings and design presentations, supporting creative alignment, feedback integration, and approval processes.</li>
+              <li><strong>Design development &amp; oversight</strong> – Collaborated with production, graphics, and detailing teams to ensure design feasibility, brand consistency, and installation accuracy.</li>
+              <li><strong>Scope, budget &amp; schedule coordination</strong> – Supported budget adherence and timeline coordination during project execution phases.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+              <h3 style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:21px; color:#105666; margin:0;">Project Coordinator</h3>
+              <span style="font-family:'Jost',sans-serif; font-size:12px; color:#105666;">Jun 2024 – Jun 2025</span>
+            </div>
+            <ul style="font-family:'Jost',sans-serif; font-size:14.5px; line-height:1.75; color:#0A3323; margin:10px 0 0; padding-left:20px;">
+              <li><strong>Project coordination &amp; execution</strong> – Supported end-to-end execution of visual merchandising and fixture updates across Canadian and U.S. retail locations, supporting rollout across 40+ retail locations.</li>
+              <li><strong>Vendor &amp; logistics coordination</strong> – Coordinated vendor communications, installation scheduling, and logistics planning to ensure smooth project rollouts.</li>
+              <li><strong>Budget &amp; schedule tracking</strong> – Assisted in tracking budgets, production updates, and deliverables to maintain timeline accuracy and project organization.</li>
+              <li><strong>Cross-functional collaboration</strong> – Facilitated cross-functional communication between internal departments to improve workflow efficiency and documentation accuracy.</li>
+              <li><strong>Project documentation &amp; reporting</strong> – Managed project documentation, approvals, and internal reporting to support structured execution.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-bottom:36px; border-left:3px solid #105666; padding-left:24px;">
+          <p style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:28px; color:#0A3323; letter-spacing:0px; margin:0 0 6px;">Studio Yabar — Lima, PE</p>
+          <p class="rs-desc" style="font-family:'Jost',sans-serif; font-size:13px; font-style:italic; color:#D3968C; margin:0 0 16px;">Boutique design studio specializing in retail, visual merchandising, and residential and commercial interior design</p>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:21px; color:#105666; margin:0;">Interior Designer / Project Manager / Owner</h3>
+            <span style="font-family:'Jost',sans-serif; font-size:12px; color:#105666;">Jul 2020 – Oct 2023</span>
+          </div>
+          <ul style="font-family:'Jost',sans-serif; font-size:14.5px; line-height:1.75; color:#0A3323; margin:10px 0 0; padding-left:20px;">
+            <li><strong>Project management</strong> – Led end-to-end project management for commercial and residential initiatives, overseeing scope development, budgeting, scheduling, and client approvals.</li>
+            <li><strong>Client relationship management</strong> – Managed a portfolio of 20+ recurring clients, serving as the primary point of contact and ensuring alignment between design vision and business objectives.</li>
+            <li><strong>Business &amp; project planning</strong> - Conducted client needs assessments and translated strategic goals into structured project plans and deliverables.</li>
+            <li><strong>Cross-functional coordination</strong> – Collaborated with contractors, architects, engineers, and vendors to deliver projects on time and within scope.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom:36px; border-left:3px solid #105666; padding-left:24px;">
+          <p style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:28px; color:#0A3323; letter-spacing:0px; margin:0 0 6px;">Sicurezza — Lima, PE</p>
+          <p class="rs-desc" style="font-family:'Jost',sans-serif; font-size:13px; font-style:italic; color:#D3968C; margin:0 0 16px;">Premium women's apparel brand specializing in seamless clothing, intimates, and lifestyle products</p>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:21px; color:#105666; margin:0;">Visual Merchandising Specialist &amp; Customer Experience Analyst</h3>
+            <span style="font-family:'Jost',sans-serif; font-size:12px; color:#105666;">Jul 2022 – Jul 2023</span>
+          </div>
+          <ul style="font-family:'Jost',sans-serif; font-size:14.5px; line-height:1.75; color:#0A3323; margin:10px 0 0; padding-left:20px;">
+            <li><strong>Visual merchandising &amp; campaign execution</strong> – Led end-to-end execution of visual merchandising and marketing campaign initiatives, managing budgets and ensuring cost-efficient delivery.</li>
+            <li><strong>Customer experience strategy</strong> – Partnered directly with executive leadership to refine customer experience strategy and align commercial objectives with brand positioning.</li>
+            <li><strong>Cross-functional collaboration</strong> – Acted as liaison between marketing and sales teams, improving cross-functional communication and streamlining campaign rollout processes.</li>
+            <li><strong>Team Leadership</strong> – Supervised a team of 3 designers, managing timelines, creative output, and deliverable approvals within budget constraints.</li>
+            <li><strong>Process Improvement</strong> – Standardized workflows and implemented process improvements to enhance team productivity and operational consistency.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom:0; border-left:3px solid #105666; padding-left:24px;">
+          <p style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:28px; color:#0A3323; letter-spacing:0px; margin:0 0 6px;">Táctica Arquitectos — Lima, PE</p>
+          <p class="rs-desc" style="font-family:'Jost',sans-serif; font-size:13px; font-style:italic; color:#D3968C; margin:0 0 16px;">Architecture and interior design firm specializing in commercial, residential, and hospitality projects</p>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:21px; color:#105666; margin:0;">Junior Interior Designer</h3>
+            <span style="font-family:'Jost',sans-serif; font-size:12px; color:#105666;">Jul 2018 – Mar 2020</span>
+          </div>
+          <ul style="font-family:'Jost',sans-serif; font-size:14.5px; line-height:1.75; color:#0A3323; margin:10px 0 0; padding-left:20px;">
+            <li><strong>Project coordination</strong> – Supported commercial and residential design projects, maintaining consistent client communication throughout project phases.</li>
+            <li><strong>Vendor &amp; contractor coordination</strong> – Negotiated vendor quotes and coordinated contractor relationships to ensure cost efficiency and quality standards.</li>
+            <li><strong>Budget &amp; procurement support</strong> – Assisted in budget tracking and procurement processes to support structured project execution.</li>
+            <li><strong>Business development support</strong> – Contributed to marketing materials and brand visibility initiatives, supporting the firm's promotional strategy and client acquisition efforts.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer style="text-align:center; padding:12px 28px 28px; margin-top:-40px; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:#0A3323;">
+    © 2026 Alejandra Yábar
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      skills: [
+        'Creative Operations', 'Brand & Campaign Execution', 'Project & Workflow Management',
+        'Budget Ownership & Cost Estimation', 'Scope Development & Timeline Approvals',
+        'Cross-Functional Team Leadership', 'Client & Stakeholder Alignment',
+        'Multi-Market Campaign Coordination', 'Vendor & Production Management',
+        'Creative Brief Coordination', 'Asset & Deliverables Tracking',
+        'Marketing Strategy Support', 'Customer Experience Strategy',
+        'Process Optimization', 'Strategic Problem-Solving',
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

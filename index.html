@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; background: #F7F4D5; }
+    a { color: #0A3323; }
+    a:hover { color: #105666; }
+    @keyframes pmFade { 0% { opacity: 0; transform: scale(1); } 4% { opacity: 1; } 16.6% { opacity: 1; } 21% { opacity: 0; transform: scale(1.08); } 100% { opacity: 0; transform: scale(1.08); } }
+    .pm-slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; filter:brightness(0.72) saturate(0.6); animation: pmFade 36s linear infinite both; pointer-events:none; user-select:none; -webkit-user-select:none; }
+    @media (prefers-reduced-motion: reduce) { .pm-slide { animation: none; } .pm-slide:first-child { opacity: 1; } }
+  
+    /* responsive */
+    @media (max-width: 1024px) { .r-g3 { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 760px) {
+      .r-head { padding: 20px !important; flex-wrap: wrap; gap: 12px; }
+      .r-nav { gap: 20px !important; }
+      .r-px { padding-left: 20px !important; padding-right: 20px !important; }
+      .r-g2, .r-g3 { grid-template-columns: 1fr !important; }
+      .r-bento { grid-template-columns: 1fr !important; grid-auto-rows: auto !important; gap: 16px !important; }
+      .r-bento > * { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/3; }
+      .r-stack { flex-direction: column !important; gap: 28px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
+      .r-stack > * { width: 100%; }
+      .r-ctext { padding: 0 !important; }
+      .r-wrap { white-space: normal !important; }
+      .r-hide { display: none !important; }
+      .r-home { height: auto !important; min-height: 100vh; }
+      .r-aside { width: 100% !important; margin-bottom: 0 !important; }
+      .r-main { min-width: 0 !important; padding: 36px 20px !important; }
+      .r-tile { min-height: 420px !important; }
+      .r-tall { min-height: 320px !important; }
+    }
+  
+    /* protect photos */
+    img, image-slot { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#F7F4D5; display:flex; flex-direction:column;">
+
+  <header class="r-head r-px" style="display:flex; align-items:center; justify-content:space-between; padding:36px 56px;">
+    <a href="Home.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:1px; text-decoration:none;">Alejandra Yábar</a>
+    <nav class="r-nav" style="display:flex; gap:40px;">
+      <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-bottom:1px solid #0A3323; padding-bottom:2px;">Portfolio</a>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Resume</a>
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Contact</a>
+    </nav>
+  </header>
+
+  <div style="text-align:center; padding:40px 24px 64px;">
+    <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#839958;">Portfolio</span>
+    <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(42px,6vw,76px); color:#0A3323; margin:16px 0 0; line-height:1.05;">Two disciplines,<br>one eye for detail.</h1>
+    <div style="width:56px; height:1px; background:#D3968C; margin:28px auto 0;"></div>
+  </div>
+
+  <div class="r-g2" style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:2px; background:#0A3323;">
+    <a class="r-tile" href="Project-Management.dc.html" style="position:relative; min-height:560px; text-decoration:none; display:block; overflow:hidden; background:#105666;">
+      <div aria-hidden="true" style="position:absolute; inset:0; overflow:hidden; pointer-events:none; user-select:none;">
+        <div class="pm-slide" style="background-image:url('photos/ghs-hero.jpg'); animation-delay:0s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/dg-ls-hero.jpg'); animation-delay:6s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/dg-fv-1.jpg'); animation-delay:12s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/ghs-2.jpg'); animation-delay:18s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/adp-hero.jpg'); animation-delay:24s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/mj-jfk-2.jpg'); animation-delay:30s;"></div>
+      </div>
+      <div style="position:absolute; inset:0; background:#105666; mix-blend-mode:color; opacity:0.85; pointer-events:none;"></div>
+      <div style="position:absolute; inset:0; background:rgba(16,86,102,0.45); pointer-events:none;"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,51,35,0.15) 0%, rgba(10,51,35,0.1) 40%, rgba(8,30,30,0.75) 100%); pointer-events:none;"></div>
+      <span style="position:absolute; top:36px; left:44px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:22px; color:#F7F4D5; opacity:0.85; pointer-events:none;">01</span>
+      <div style="position:absolute; left:44px; right:44px; bottom:44px; pointer-events:none;">
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(32px,4vw,52px); color:#F7F4D5; margin:0;">Project Management</h2>
+        <p style="font-family:'Jost',sans-serif; font-size:12px; color:#F7F4D5; margin:12px 0 0; letter-spacing:1.5px; text-transform:uppercase; opacity:0.85;">Luxury Retail &amp; Brand Execution</p>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:22px;">
+          <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#F7F4D5;">View Work</span>
+          <span style="color:#F7F4D5; font-size:14px;">&#8594;</span>
+        </div>
+      </div>
+    </a>
+    <a class="r-tile" href="Interior-Design.dc.html" style="position:relative; min-height:560px; text-decoration:none; display:block; overflow:hidden; background:#D3968C;">
+      <div aria-hidden="true" style="position:absolute; inset:0; overflow:hidden; pointer-events:none; user-select:none;">
+        <div class="pm-slide" style="background-image:url('photos/int/ac-rose-1.jpg'); animation-delay:0s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/int/maytaq-1.jpg'); animation-delay:6s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/int/cc-living-1.jpg'); animation-delay:12s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/int/draft-bar-1.jpg'); animation-delay:18s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/int/triplex-main-1.jpg'); animation-delay:24s;"></div>
+        <div class="pm-slide" style="background-image:url('photos/int/huyro-bbq-1.jpg'); animation-delay:30s;"></div>
+      </div>
+      <div style="position:absolute; inset:0; background:#D3968C; mix-blend-mode:color; opacity:0.8; pointer-events:none;"></div>
+      <div style="position:absolute; inset:0; background:rgba(211,150,140,0.4); pointer-events:none;"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(60,30,28,0.1) 0%, rgba(60,30,28,0.05) 40%, rgba(60,30,28,0.65) 100%); pointer-events:none;"></div>
+      <span style="position:absolute; top:36px; left:44px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:22px; color:#F7F4D5; opacity:0.85; pointer-events:none;">02</span>
+      <div style="position:absolute; left:44px; right:44px; bottom:44px; pointer-events:none;">
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(32px,4vw,52px); color:#F7F4D5; margin:0;">Interior Design</h2>
+        <p style="font-family:'Jost',sans-serif; font-size:12px; color:#F7F4D5; margin:12px 0 0; letter-spacing:1.5px; text-transform:uppercase; opacity:0.85;">Commercial &middot; Residential</p>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:22px;">
+          <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#F7F4D5;">View Work</span>
+          <span style="color:#F7F4D5; font-size:14px;">&#8594;</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <footer style="text-align:center; padding:28px; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:#105666;">
+    &copy; 2026 Alejandra Yábar
+  </footer>
+</div>
+
+</x-dc>
+</body>
+</html>

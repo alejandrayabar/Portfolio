@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Management — Case Study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; background: #F7F4D5; }
+    a { color: #0A3323; }
+    a:hover { color: #105666; }
+  
+    /* responsive */
+    @media (max-width: 1024px) { .r-g3 { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 760px) {
+      .r-head { padding: 20px !important; flex-wrap: wrap; gap: 12px; }
+      .r-nav { gap: 20px !important; }
+      .r-px { padding-left: 20px !important; padding-right: 20px !important; }
+      .r-g2, .r-g3 { grid-template-columns: 1fr !important; }
+      .r-bento { grid-template-columns: 1fr !important; grid-auto-rows: auto !important; gap: 16px !important; }
+      .r-bento > * { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/3; }
+      .r-stack { flex-direction: column !important; gap: 28px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
+      .r-stack > * { width: 100%; }
+      .r-ctext { padding: 0 !important; }
+      .r-wrap { white-space: normal !important; }
+      .r-hide { display: none !important; }
+      .r-home { height: auto !important; min-height: 100vh; }
+      .r-aside { width: 100% !important; margin-bottom: 0 !important; }
+      .r-main { min-width: 0 !important; padding: 36px 20px !important; }
+      .r-tile { min-height: 420px !important; }
+      .r-tall { min-height: 320px !important; }
+    }
+  
+    /* protect photos */
+    img, image-slot { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#F7F4D5; display:flex; flex-direction:column;">
+
+  <header class="r-px" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:36px clamp(24px,5vw,56px);">
+    <a href="Home.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:1px; text-decoration:none;">Alejandra Yábar</a>
+    <nav style="display:flex; gap:clamp(20px,3vw,40px);">
+      <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-bottom:1px solid #0A3323; padding-bottom:2px;">Portfolio</a>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;">Resume</a>
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;">Contact</a>
+    </nav>
+  </header>
+
+  <div class="r-px" style="padding:8px clamp(24px,5vw,56px) 0;">
+    <a href="Project-Management.dc.html" style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:#105666;">&larr; Project Management</a>
+  </div>
+
+  <!-- 1. Hero -->
+  <section class="r-px" style="padding:40px clamp(24px,5vw,56px) 0; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; gap:48px 72px;">
+    <div style="flex:1 1 380px; min-width:0;">
+      <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#105666;">Project {{ b.index }}</span>
+      <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(44px,6.5vw,92px); color:#0A3323; margin:16px 0 0; line-height:1;">{{ b.name }}</h1>
+      <p style="font-family:'Jost',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#105666; margin:16px 0 0;">{{ b.store }}</p>
+      <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(20px,2.2vw,28px); line-height:1.4; color:#0A3323; max-width:560px; margin:24px 0 0;">{{ b.headline }}</p>
+      <div style="width:64px; height:1px; background:#D3968C; margin-top:28px;"></div>
+    </div>
+    <div style="flex:0 1 {{ b.heroBasis }}; min-width:260px;">
+      <image-slot id="pm-{{ b.id }}-hero" shape="rect" placeholder="Hero photo — the finished space" src="{{ b.heroSrc }}" style="width:100%; aspect-ratio:{{ b.heroRatio }}; box-shadow:0 24px 48px -24px rgba(10,51,35,0.35);"></image-slot>
+    </div>
+  </section>
+
+  <!-- 2. Quick facts -->
+  <section class="r-px" style="padding:48px clamp(24px,5vw,56px) 0; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); border-top:1px solid rgba(10,51,35,0.18); border-bottom:1px solid rgba(10,51,35,0.18);">
+      <sc-for list="{{ b.facts }}" as="f" hint-placeholder-count="5">
+        <div style="padding:24px 20px 24px 0;">
+          <span style="display:block; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:#105666; margin-bottom:10px;">{{ f.label }}</span>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:22px; line-height:1.25; color:#0A3323;">{{ f.value }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- About the project -->
+  <section class="r-px" style="padding:64px clamp(24px,5vw,56px) 0; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box;">
+    <span style="display:inline-block; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#F7F4D5; background:#0A3323; padding:7px 16px; margin-bottom:22px;">The Project</span>
+    <p style="font-family:'Jost',sans-serif; font-size:15.5px; line-height:1.8; color:#0A3323; margin:0; max-width:760px;">{{ b.brief }}</p>
+    <a href="Project-Management.dc.html" style="display:inline-block; margin-top:20px; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:#105666; padding-bottom:3px; border-bottom:1px solid #105666;">See how I deliver every project &rarr;</a>
+  </section>
+
+  <!-- 7. Gallery -->
+  <sc-if value="{{ hasShots }}" hint-placeholder-val="{{ true }}">
+  <section class="r-px" style="padding:72px clamp(24px,5vw,56px) 0; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box;">
+    <span style="display:block; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#105666; margin-bottom:28px;">Gallery</span>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax({{ b.galleryMin }}, 1fr)); gap:64px 32px;">
+      <sc-for list="{{ b.shots }}" as="s" hint-placeholder-count="4">
+        <div>
+          <image-slot id="pm-{{ s.id }}" shape="rect" placeholder="Drop photo" src="{{ s.src }}" style="width:100%; aspect-ratio:{{ s.ratio }}; box-shadow:0 24px 48px -24px rgba(10,51,35,0.3);"></image-slot>
+          <p style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#0A3323; margin:16px 0 0;">{{ s.label }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- From shop to site (optional) -->
+  <sc-if value="{{ hasProcess }}" hint-placeholder-val="{{ false }}">
+    <section class="r-px" style="margin-top:88px; background:#E9E4BE; padding:72px clamp(24px,5vw,56px);">
+      <div style="max-width:1288px; margin:0 auto;">
+        <span style="display:inline-block; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#F7F4D5; background:#0A3323; padding:7px 16px;">From Shop to Site</span>
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(20px,2.2vw,26px); line-height:1.4; color:#0A3323; max-width:680px; margin:20px 0 40px;">Behind the finished space: the build, the install and the checks along the way.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax({{ b.processMin }}, 1fr)); gap:56px 28px;">
+          <sc-for list="{{ b.process }}" as="ps" hint-placeholder-count="4">
+            <div>
+              <image-slot id="pm-{{ ps.id }}" shape="rect" placeholder="Drop photo" src="{{ ps.src }}" style="width:100%; aspect-ratio:{{ ps.ratio }};"></image-slot>
+              <p style="font-family:'Jost',sans-serif; font-size:12px; line-height:1.55; letter-spacing:0.5px; color:#0A3323; margin:16px 0 0;">{{ ps.label }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- Prev / next -->
+  <nav style="margin-top:96px; border-top:1px solid rgba(10,51,35,0.15); padding:40px clamp(24px,5vw,56px); max-width:1400px; width:100%; margin-left:auto; margin-right:auto; box-sizing:border-box; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+    <a href="{{ prevHref }}" style="text-decoration:none; display:flex; flex-direction:column; gap:6px;">
+      <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#105666;">&larr; Previous</span>
+      <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:24px; color:#0A3323;">{{ prev.name }}</span>
+      <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#105666;">{{ prev.store }}</span>
+    </a>
+    <a href="{{ nextHref }}" style="text-decoration:none; display:flex; flex-direction:column; gap:6px; text-align:right;">
+      <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#105666;">Next &rarr;</span>
+      <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:24px; color:#0A3323;">{{ next.name }}</span>
+      <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#105666;">{{ next.store }}</span>
+    </a>
+  </nav>
+
+  <footer style="text-align:center; padding:28px; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:#105666;">
+    &copy; 2026 Alejandra Yábar
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { brandId: null };
+
+  componentDidMount() {
+    const params = new URLSearchParams(window.location.search);
+    this.setState({ brandId: params.get('brand') || 'gucci-hs' });
+  }
+
+  renderVals() {
+    // Placeholder case study used until a brand's real story is written in.
+    const template = (id, name, index) => ({
+      id, name, index,
+      store: '[Store name]',
+      heroSrc: '',
+      heroRatio: '4/5', heroBasis: '460px', galleryMin: '240px', processMin: '220px',
+      process: [],
+      headline: '[One line: what you delivered, where, and how big — e.g. "Holiday fixture rollout across 12 doors in Canada & the U.S."]',
+      facts: [
+        { label: 'My Role', value: '[Project Manager]' },
+        { label: 'Timeline', value: '[00 weeks]' },
+        { label: 'Scope', value: '[00 doors · Canada / U.S.]' },
+        { label: 'Team', value: '[Design, production, 0 vendors]' },
+      ],
+      brief: '[1–2 sentences: what this project was, e.g. the brand’s new fixture design rolled out at X stores for the holiday launch.]',
+      shots: [
+        { id: `${id}-1`, label: '[Finished space]' },
+        { id: `${id}-2`, label: '[Detail / fixture]' },
+        { id: `${id}-3`, label: '[Production or install in progress]' },
+        { id: `${id}-4`, label: '[Launch / event]' },
+      ],
+    });
+
+    const carolinaHerrera = {
+      ...template('ch', 'Carolina Herrera', '03'),
+      store: 'Macy’s South Coast Plaza',
+      heroSrc: 'photos/ch-scp-n1.jpg',
+      headline: 'A new Carolina Herrera fragrance space for Macy’s South Coast Plaza, taken from build drawings to installation.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'Costa Mesa, California' },
+        { label: 'Scope', value: 'Back wall unit · Freestanding counter' },
+        { label: 'Installed', value: 'October 29, 2026' },
+      ],
+      brief: 'An illuminated back wall with backlit campaign lightboxes, a marble-finish display niche and fluted red lacquer cabinetry, paired with a matching freestanding counter. I managed it end to end, from build drawings and client approval through fabrication, installation and post-install close-out.',
+      shots: [
+        { id: 'ch-1', label: 'Back wall and freestanding counter, merchandised', src: 'photos/ch-scp-n2.jpg' },
+        { id: 'ch-2', label: 'The space in context on the beauty floor', src: 'photos/ch-scp-n3.jpg' },
+        { id: 'ch-5', label: 'Back wall with campaign lightboxes', src: 'photos/ch-scp-5.jpg' },
+        { id: 'ch-3', label: 'Lit niche and product risers', src: 'photos/ch-scp-3.jpg' },
+        { id: 'ch-4', label: 'Side view with Good Girl lightbox', src: 'photos/ch-scp-4.jpg' },
+      ],
+    };
+
+    const gucciHeraldSquare = {
+      ...template('gucci-hs', 'Gucci Beauty', '01'),
+      store: 'Macy’s Herald Square',
+      heroSrc: 'photos/ghs-hero.jpg',
+      heroRatio: '4/3', heroBasis: '620px', galleryMin: '320px', processMin: '280px',
+      headline: 'A complete Gucci Beauty space on the main floor of Macy’s flagship in New York: fragrance, makeup and The Alchemist’s Garden, installed for the holiday season.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'New York, NY' },
+        { label: 'Scope', value: 'Fragrance & makeup counters · Vanity · Gift wall · Alchemist’s Garden · Gondola' },
+        { label: 'Installed', value: 'November 2025' },
+      ],
+      brief: 'A full Gucci Beauty department in blush lacquer and polished steel: an illuminated Gucci Flora fragrance counter, makeup counters with mirrored tester displays and lit pull-out drawers, a makeup vanity with LED-framed mirrors, a gift wall with an illuminated Gucci logo and integrated screen, a “New” product gondola, a cream stone counter for The Alchemist’s Garden, and a mirrored column with a backlit campaign panel. I managed it from build drawings and client approval through fabrication in our shop, shipping to New York, installation and close-out.',
+      shots: [
+        { id: 'ghs-1', label: 'The full Gucci Beauty space on the main floor', src: 'photos/ghs-1.jpg', ratio: '3/2' },
+        { id: 'ghs-2', label: 'Makeup counter with mirrored tester displays', src: 'photos/ghs-2.jpg', ratio: '3/2' },
+        { id: 'ghs-3', label: 'Makeup vanity with LED-framed mirrors', src: 'photos/ghs-3.jpg', ratio: '3/2' },
+        { id: 'ghs-4', label: 'Detail: lit pull-out lipstick drawer', src: 'photos/ghs-4.jpg', ratio: '3/2' },
+        { id: 'ghs-5', label: 'Mirrored column with backlit campaign panel', src: 'photos/ghs-5.jpg', ratio: '2/3' },
+        { id: 'ghs-6', label: 'The Alchemist’s Garden fragrance counter', src: 'photos/ghs-6.jpg', ratio: '2/3' },
+        { id: 'ghs-7', label: 'Detail: Alchemist’s Garden display', src: 'photos/ghs-7.jpg', ratio: '3/2' },
+        { id: 'ghs-8', label: 'Makeup counter and gift table', src: 'photos/ghs-8.jpg', ratio: '3/2' },
+      ],
+      process: [
+        { id: 'ghs-p1', label: 'Alchemist’s Garden counter in our shop, before the stone top', src: 'photos/ghs-p1.jpg', ratio: '3/4' },
+        { id: 'ghs-p4', label: 'Alchemist’s Garden counter finished, stone top and lettering on', src: 'photos/ghs-p4.jpg', ratio: '3/4' },
+        { id: 'ghs-p2', label: 'Makeup counter finished and protected for shipping', src: 'photos/ghs-p2.jpg', ratio: '3/4' },
+        { id: 'ghs-p5', label: 'Lip counter lit and tested, tester displays fitted', src: 'photos/ghs-p5.jpg', ratio: '3/4' },
+        { id: 'ghs-p6', label: 'Vanity mirrors and campaign panel lit in the shop', src: 'photos/ghs-p6.jpg', ratio: '4/3' },
+        { id: 'ghs-p7', label: '“New” display gondola ready for finishing', src: 'photos/ghs-p7.jpg', ratio: '3/4' },
+        { id: 'ghs-p8', label: 'Gift wall assembled and wired at full height', src: 'photos/ghs-p8.jpg', ratio: '3/4' },
+        { id: 'ghs-p9', label: 'Gift wall complete: illuminated logo, screen and lighting', src: 'photos/ghs-p9.jpg', ratio: '3/4' },
+      ],
+    };
+
+    const dgFashionValley = {
+      ...template('dg', 'Dolce & Gabbana', '04'),
+      store: 'Macy’s Fashion Valley',
+      heroSrc: 'photos/dg-fv-p6.jpg',
+      heroRatio: '4/3', heroBasis: '620px', galleryMin: '240px', processMin: '300px',
+      headline: 'A complete Dolce & Gabbana Beauty space for Macy’s Fashion Valley: fragrance and makeup walls, counters and cash wrap, installed over three days.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'San Diego, California' },
+        { label: 'Scope', value: 'Fragrance wall · Makeup wall · Counters · Cash wrap' },
+        { label: 'Installed', value: 'October 26–28, 2026' },
+      ],
+      brief: 'A full Dolce & Gabbana fragrance and makeup space in brushed gold and gloss black: an illuminated fragrance wall with a digital screen and lightboxes, a “Devoted to Beauty” makeup wall with tiered tester trays, fragrance and makeup counters, a makeup vanity and the cash wrap. I managed it from build drawings and client approval through fabrication, a three-day installation and post-install close-out.',
+      shots: [
+        { id: 'dg-1', label: 'Fragrance wall and Velvet Collection counter', src: 'photos/dg-fv-1.jpg', ratio: '4/5' },
+        { id: 'dg-5', label: 'Makeup wall detail: “Devoted to Beauty”', src: 'photos/dg-fv-hero.jpg', ratio: '4/5' },
+        { id: 'dg-2', label: 'Makeup wall and counter, merchandised', src: 'photos/dg-fv-2.jpg', ratio: '4/5' },
+        { id: 'dg-3', label: 'Makeup counter with illuminated lightboxes', src: 'photos/dg-fv-3.jpg', ratio: '4/5' },
+        { id: 'dg-4', label: 'Cash wrap', src: 'photos/dg-fv-4.jpg', ratio: '4/5' },
+      ],
+      process: [
+        { id: 'dg-p1', label: 'Wall units going up, crated from our shop', src: 'photos/dg-fv-p1.jpg', ratio: '4/3' },
+        { id: 'dg-p2', label: 'Makeup wall wired and lit, before graphics', src: 'photos/dg-fv-p2.jpg', ratio: '4/3' },
+        { id: 'dg-p3', label: 'Fragrance wall: digital screen tested before shelving', src: 'photos/dg-fv-p3.jpg', ratio: '4/3' },
+        { id: 'dg-p4', label: 'Installation team mounting campaign graphics', src: 'photos/dg-fv-p4.jpg', ratio: '4/3' },
+        { id: 'dg-p5', label: 'Makeup counter before product placement', src: 'photos/dg-fv-p5.jpg', ratio: '4/3' },
+      ],
+    };
+
+    const dgLenox = {
+      ...template('dg-ls', 'Dolce & Gabbana', '06'),
+      store: 'Macy’s Lenox Square',
+      heroSrc: 'photos/dg-ls-hero.jpg',
+      heroRatio: '4/3', heroBasis: '620px', galleryMin: '240px',
+      headline: 'A complete Dolce & Gabbana Beauty space for Macy’s Lenox Square: back wall with cash desk, three counters, gift towers and a column cover with gift-wrapping station.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'Atlanta, Georgia' },
+        { label: 'Scope', value: 'Back wall & cash desk · 3 counters · 4 gift towers · Column cover' },
+        { label: 'Installed', value: 'September 25, 2026' },
+      ],
+      brief: 'A brushed-gold and gloss-black Dolce & Gabbana space: a back wall with an integrated digital screen and cash desk; makeup, fragrance, and skincare & consultation counters with illuminated lightboxes; four gift towers; and a column cover with a gift-wrapping station. I managed it from build drawings and client approval through fabrication, installation and post-install close-out.',
+      shots: [
+        { id: 'dg-ls-1', label: 'Back wall with digital screen and cash desk', src: 'photos/dg-ls-1.jpg', ratio: '4/5' },
+        { id: 'dg-ls-2', label: 'Column cover with gift-wrapping station and skincare counter', src: 'photos/dg-ls-2.jpg', ratio: '4/5' },
+        { id: 'dg-ls-3', label: 'Fragrance counter, gift tower and column cover', src: 'photos/dg-ls-3.jpg', ratio: '4/5' },
+        { id: 'dg-ls-4', label: 'Makeup counter with illuminated lightbox', src: 'photos/dg-ls-4.jpg', ratio: '4/5' },
+      ],
+    };
+
+    const dgToronto = {
+      ...template('dg-yyz', 'Dolce & Gabbana', '09'),
+      store: 'Toronto Pearson Airport, CAT K',
+      heroSrc: 'photos/dg-yyz-hero.jpg',
+      galleryMin: '240px', processMin: '300px',
+      headline: 'A Dolce & Gabbana Velvet Collection fragrance gondola for travel retail at Toronto Pearson, built in our shop and installed in a live airport store.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'Toronto, Ontario' },
+        { label: 'Scope', value: 'Velvet Collection fragrance gondola' },
+        { label: 'Installed', value: 'July 17, 2026' },
+      ],
+      brief: 'A freestanding fragrance gondola for the Velvet Collection: an illuminated gloss-black header, a brushed-gold back panel framed in LED light, a tiered tester display, a personalization station, a lightbox plinth, and lit gold-lined shelving for stock below. I managed it from build drawings and client approval through fabrication, installation in an operating airport store, and close-out.',
+      shots: [
+        { id: 'dg-yyz-1', label: 'Merchandised in the duty-free store', src: 'photos/dg-yyz-1.jpg', ratio: '3/4' },
+        { id: 'dg-yyz-2', label: 'Gondola in context, side view', src: 'photos/dg-yyz-2.jpg', ratio: '3/4' },
+        { id: 'dg-yyz-3', label: 'Personalization station and tester display', src: 'photos/dg-yyz-3.jpg', ratio: '3/4' },
+        { id: 'dg-yyz-4', label: 'Detail: lightbox plinth and LED-framed back panel', src: 'photos/dg-yyz-4.jpg', ratio: '3/4' },
+      ],
+      process: [
+        { id: 'dg-yyz-p1', label: 'Gondola lit and tested in our shop', src: 'photos/dg-yyz-p1.jpg', ratio: '3/2' },
+        { id: 'dg-yyz-p2', label: 'Illuminated header fitted on site', src: 'photos/dg-yyz-p2.jpg', ratio: '4/3' },
+        { id: 'dg-yyz-p3', label: 'Tester display in place, before personalization station', src: 'photos/dg-yyz-p3.jpg', ratio: '4/3' },
+        { id: 'dg-yyz-p4', label: 'Installed and lit, ready for product', src: 'photos/dg-yyz-p4.jpg', ratio: '4/3' },
+      ],
+    };
+
+    const gucciCoty = {
+      ...template('gucci', 'Gucci Flora', '12'),
+      store: 'Coty Canada · Sephora Conference, Montreal',
+      heroSrc: 'photos/gucci-hero.jpg',
+      heroRatio: '4/3', heroBasis: '620px', galleryMin: '340px', processMin: '300px',
+      headline: 'A one-day Gucci Flora brand activation for Coty Canada at the Sephora conference in Montreal: built in our shop, installed overnight and dismantled the next day.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Client', value: 'Coty Canada' },
+        { label: 'Scope', value: 'Full booth build · Vinyl flooring' },
+        { label: 'Installed', value: 'September 29, 2025' },
+        { label: 'Dismantled', value: 'September 30, 2025' },
+      ],
+      brief: 'An immersive Gucci Flora booth, built entirely by our team: an illuminated GUCCI arch wrapped in the Flora print, a clear acrylic vitrine filled with suspended flowers, a printed Flora backdrop and counter, a flower-cart kiosk, and the vinyl flooring we supplied and laid on site. I managed it from build drawings and client approval through fabrication, crating and shipping to Montreal, on-site installation, and next-day dismantle.',
+      shots: [
+        { id: 'gucci-1', label: 'Entrance arch and flower-cart kiosk', src: 'photos/gucci-1.jpg', ratio: '4/3' },
+        { id: 'gucci-2', label: 'Flora backdrop, counter and acrylic flower vitrine', src: 'photos/gucci-2.jpg', ratio: '4/3' },
+        { id: 'gucci-3', label: 'View through the arch', src: 'photos/gucci-3.jpg', ratio: '4/3' },
+        { id: 'gucci-4', label: 'Backdrop and counter, ready for guests', src: 'photos/gucci-4.jpg', ratio: '4/3' },
+      ],
+      process: [
+        { id: 'gucci-p1', label: 'Crates delivered to the conference hall', src: 'photos/gucci-p1.jpg', ratio: '4/3' },
+        { id: 'gucci-p2', label: 'Laying our vinyl floor as the Flora walls go up', src: 'photos/gucci-p2.jpg', ratio: '4/3' },
+        { id: 'gucci-p3', label: 'Arch and acrylic vitrine in place, before florals', src: 'photos/gucci-p3.jpg', ratio: '4/3' },
+      ],
+    };
+
+    const cotySdm = {
+      ...template('coty-sdm', 'Coty Prestige Canada', '13'),
+      store: 'Shoppers Drug Mart Conference · 2024 & 2025',
+      heroSrc: 'photos/sdm-hero.jpg',
+      heroRatio: '3/4', heroBasis: '460px', galleryMin: '300px', processMin: '260px',
+      headline: 'Coty Prestige Canada’s multi-brand booth at the Shoppers Drug Mart conference, delivered two years in a row for Gucci and Burberry.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Client', value: 'Coty Prestige Canada' },
+        { label: 'Brands', value: 'Gucci · Burberry' },
+        { label: 'Editions', value: '2024 and 2025' },
+      ],
+      brief: 'A trade-show booth with a distinct world for each brand. In 2024, Gucci Flora had an illuminated arch, a clear acrylic vitrine filled with suspended flowers and printed Flora walls; Burberry Goddess had a curved lightbox wall with lit display niches, a supplier-sourced lioness sculpture that our team painted to match, and a matching counter. I managed it from build drawings and client approval through fabrication, shipping, installation on the show floor and dismantle, and Coty brought us back for the 2025 edition.',
+      shots: [
+        { id: 'coty-sdm-1', label: 'Gucci Flora booth open to conference guests', src: 'photos/sdm-1.jpg', ratio: '4/3' },
+        { id: 'coty-sdm-2', label: 'Gucci Flora campaign wall', src: 'photos/sdm-2.jpg', ratio: '4/3' },
+        { id: 'coty-sdm-3', label: 'Burberry Goddess lightbox wall with lioness', src: 'photos/sdm-3.jpg', ratio: '3/4' },
+      ],
+      process: [
+        { id: 'coty-sdm-p1', label: 'Flora wall panels finished in our shop', src: 'photos/sdm-p1.jpg', ratio: '3/4' },
+        { id: 'coty-sdm-p2', label: 'Acrylic flower vitrine assembled before shipping', src: 'photos/sdm-p2.jpg', ratio: '4/3' },
+        { id: 'coty-sdm-p3', label: 'Burberry counter unpacked on the show floor', src: 'photos/sdm-p3.jpg', ratio: '3/4' },
+        { id: 'coty-sdm-p4', label: 'Flora backdrop and vitrine set, before opening', src: 'photos/sdm-p4.jpg', ratio: '4/3' },
+      ],
+    };
+
+    const burberryTrolley = {
+      ...template('bby', 'Burberry Goddess', '11'),
+      store: 'Sephora · 6-store holiday rollout',
+      heroSrc: 'photos/bby-yorkdale.jpg',
+      heroRatio: '3/4', heroBasis: '460px', galleryMin: '300px',
+      headline: 'A holiday Burberry Goddess trolley rolled out to six Sephora stores across Canada, from shipping and store scheduling to installation and dismantle.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Retailer', value: 'Sephora Canada' },
+        { label: 'Stores', value: 'Burnaby · Chinook · Scarborough · Eaton Centre · Vaughan · Yorkdale' },
+        { label: 'Scope', value: 'Multi-store rollout · Install & dismantle' },
+        { label: 'Timeline', value: 'November – December 2025' },
+      ],
+      brief: 'A branded Burberry Goddess holiday trolley placed in six Sephora stores across three provinces: Burnaby in British Columbia, Chinook Centre in Calgary, and four locations across the Greater Toronto Area. I organized shipping to each location, scheduled installs with every store, coordinated the installers, tracked completion store by store, resolved location-specific issues, and managed the dismantle at the end of the campaign.',
+      shots: [
+        { id: 'bby-1', label: 'Sephora Scarborough Town Centre', src: 'photos/bby-trolley.jpg', ratio: '4/3' },
+        { id: 'bby-2', label: 'Sephora Vaughan Mills: storefront', src: 'photos/bby-vaughan-1.jpg', ratio: '4/3' },
+        { id: 'bby-3', label: 'Sephora Vaughan Mills: trolley at the entrance', src: 'photos/bby-vaughan-2.jpg', ratio: '3/4' },
+        { id: 'bby-4', label: 'Sephora Yorkdale: in the fragrance department', src: 'photos/bby-yorkdale.jpg', ratio: '3/4' },
+        { id: 'bby-5', label: 'Sephora Burnaby: front view', src: 'photos/bby-burnaby-1.jpg', ratio: '4/3' },
+        { id: 'bby-6', label: 'Sephora Burnaby: side view', src: 'photos/bby-burnaby-2.jpg', ratio: '4/3' },
+      ],
+    };
+
+    const burberryHer = {
+      ...template('bher', 'Burberry Her', '10'),
+      store: 'Sephora · 5-store rollout',
+      heroSrc: 'photos/bher-edm-1.jpg',
+      heroRatio: '3/4', heroBasis: '460px', galleryMin: '300px',
+      headline: 'Burberry came back for a second Sephora rollout: a Burberry Her trolley in a cloud-print finish, installed in five stores across three provinces.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Retailer', value: 'Sephora Canada' },
+        { label: 'Stores', value: 'Chinook · Edmonton · Eaton Centre · Yorkdale · Montreal' },
+        { label: 'Scope', value: 'Multi-store rollout · Install & dismantle' },
+        { label: 'Timeline', value: 'February 2026' },
+      ],
+      brief: 'A Burberry Her trolley wrapped in a soft pink-and-blue cloud print, with pink-painted frame and wheels and a built-in tester tray, following the Burberry Goddess holiday rollout. It travelled to five Sephora stores in Alberta, Ontario and Quebec: Chinook Centre in Calgary, Edmonton, Toronto Eaton Centre, Yorkdale and Montreal. I organized shipping to each location, scheduled installs with every store, coordinated the installers, tracked completion store by store, resolved location-specific issues, and managed the dismantle.',
+      shots: [
+        { id: 'bher-1', label: 'Sephora Chinook Centre, Calgary: front view', src: 'photos/bher-chinook-1.jpg', ratio: '3/4' },
+        { id: 'bher-2', label: 'Sephora Chinook Centre, Calgary: side view', src: 'photos/bher-chinook-2.jpg', ratio: '3/4' },
+        { id: 'bher-3', label: 'Toronto Eaton Centre: arriving at the Sephora storefront', src: 'photos/bher-eaton-1.jpg', ratio: '3/4' },
+        { id: 'bher-4', label: 'Sephora Toronto Eaton Centre: installed in store', src: 'photos/bher-eaton-2.jpg', ratio: '3/4' },
+        { id: 'bher-5', label: 'Sephora Edmonton: at the store entrance', src: 'photos/bher-edm-1.jpg', ratio: '3/4' },
+        { id: 'bher-6', label: 'Sephora Edmonton: front view', src: 'photos/bher-edm-2.jpg', ratio: '4/3' },
+        { id: 'bher-7', label: 'Sephora Montreal: tester trays in place', src: 'photos/bher-mtl-1.jpg', ratio: '3/4' },
+        { id: 'bher-8', label: 'Sephora Montreal: side view', src: 'photos/bher-mtl-2.jpg', ratio: '3/4' },
+        { id: 'bher-9', label: 'Yorkdale: delivered through the mall entrance', src: 'photos/bher-york-1.jpg', ratio: '3/4' },
+        { id: 'bher-10', label: 'Sephora Yorkdale: in the fragrance department', src: 'photos/bher-york-2.jpg', ratio: '3/4' },
+      ],
+    };
+
+    const marcJacobs = {
+      ...template('mj', 'Marc Jacobs', '08'),
+      store: 'JFK Airport, Terminal 6',
+      heroSrc: 'photos/mj-jfk-2.jpg',
+      headline: 'Marc Jacobs Beauty lands at JFK Terminal 6: a digital column, makeup gondola and airplane-window wall bay, taken from drawings to installation.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'New York, NY' },
+        { label: 'Scope', value: 'Column · Makeup gondola · Wall bay' },
+        { label: 'Installed', value: 'November 26, 2026' },
+      ],
+      brief: 'A full travel-retail presence for Marc Jacobs Beauty: a column wrapped in the brand’s embossed yellow monogram with integrated digital screens, a makeup gondola with illuminated tester trays, and a wall bay with airplane-window lightboxes and a “Now Arriving” sign. I managed it from build drawings and client approval through fabrication, on-site installation and close-out.',
+      shots: [
+        { id: 'mj-1', label: 'Makeup gondola and digital column', src: 'photos/mj-jfk-1.jpg' },
+      ],
+      process: [
+        { id: 'mj-p1', label: 'Column top installed over the base build', src: 'photos/mj-jfk-p1.jpg' },
+        { id: 'mj-p2', label: 'Gondola frame and wiring before fit-out', src: 'photos/mj-jfk-p2.jpg' },
+        { id: 'mj-p3', label: 'Wall bay in place, signage ready to mount', src: 'photos/mj-jfk-p3.jpg' },
+        { id: 'mj-p4', label: 'Gondola merchandised, protective film still on', src: 'photos/mj-jfk-p4.jpg' },
+      ],
+    };
+
+    const mjHeraldSquare = {
+      ...template('mj-hs', 'Marc Jacobs', '02'),
+      store: 'Macy’s Herald Square',
+      heroSrc: 'photos/mj-hs-hero.jpg',
+      headline: 'A Marc Jacobs fragrance space for Macy’s flagship at Herald Square: back wall and gondola, from build drawings to installation.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'New York, NY' },
+        { label: 'Scope', value: 'Back wall · Gondola' },
+        { label: 'Installed', value: 'October 29, 2026' },
+      ],
+      brief: 'A brushed-steel back wall with a backlit yellow monogram niche, floating shelves and a campaign lightbox, paired with a matching gondola with illuminated shelving and a tester top. I managed it from build drawings and client approval through fabrication, installation and close-out.',
+      shots: [
+        { id: 'mj-hs-1', label: 'Backlit monogram niche, merchandised', src: 'photos/mj-hs-1.jpg' },
+        { id: 'mj-hs-2', label: 'Gondola tester top and display niche', src: 'photos/mj-hs-2.jpg' },
+        { id: 'mj-hs-3', label: 'Gondola with lit gift-set shelving', src: 'photos/mj-hs-3.jpg' },
+      ],
+      process: [
+        { id: 'mj-hs-p1', label: 'Installed and lit, ready for merchandising', src: 'photos/mj-hs-p1.jpg' },
+        { id: 'mj-hs-p2', label: 'Back wall in place, protection tape still on', src: 'photos/mj-hs-p2.jpg' },
+      ],
+    };
+
+    const chWillowbrook = {
+      ...template('ch-wb', 'Carolina Herrera', '07'),
+      store: 'Macy’s Willowbrook',
+      heroSrc: 'photos/ch-wb-hero.jpg',
+      heroRatio: '16/10', heroBasis: '620px', galleryMin: '340px', processMin: '300px',
+      headline: 'A complete Carolina Herrera fragrance space for Macy’s Willowbrook: back wall, gondolas and counters, installed over two days.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'Houston, Texas' },
+        { label: 'Scope', value: 'Back wall · Gondolas · Counters' },
+        { label: 'Installed', value: 'September 3–4, 2026' },
+      ],
+      brief: 'A full Carolina Herrera counter space: an illuminated back wall with campaign lightboxes and a marble-finish product tower, flanking gondolas, and a set of fluted red counters with lit display shelving. I managed it from build drawings and client approval through fabrication, a two-day installation and post-install fixes.',
+      shots: [
+        { id: 'ch-wb-1', label: 'Fully merchandised for the holiday season', src: 'photos/ch-wb-1.jpg', ratio: '16/10' },
+        { id: 'ch-wb-2', label: 'Counters and gondolas from the aisle', src: 'photos/ch-wb-2.jpg', ratio: '16/10' },
+      ],
+      process: [
+        { id: 'ch-wb-p1', label: 'Installation day: back wall and counters in place', src: 'photos/ch-wb-p1.jpg', ratio: '16/9' },
+        { id: 'ch-wb-p2', label: 'Back wall and gondolas, ready for merchandising', src: 'photos/ch-wb-p2.jpg', ratio: '16/9' },
+        { id: 'ch-wb-p3', label: 'Counter with illuminated display shelving', src: 'photos/ch-wb-p3.jpg', ratio: '16/9' },
+        { id: 'ch-wb-p4', label: 'Post-install review: detail flagged for follow-up', src: 'photos/ch-wb-p4.jpg', ratio: '16/9' },
+      ],
+    };
+
+    const acquaDiParma = {
+      ...template('adp', 'Acqua di Parma', '05'),
+      store: 'Neiman Marcus Coral Gables',
+      heroSrc: 'photos/adp-hero.jpg',
+      heroRatio: '4/3', heroBasis: '620px', galleryMin: '240px', processMin: '220px',
+      headline: 'An Acqua di Parma fragrance space for Neiman Marcus Coral Gables: an illuminated back wall and a tiered fragrance gondola, from our shop floor to the store.',
+      facts: [
+        { label: 'My Role', value: 'Project Manager' },
+        { label: 'Location', value: 'Coral Gables, Florida' },
+        { label: 'Scope', value: 'Back wall · Fragrance gondola' },
+        { label: 'Installed', value: 'October 8, 2026' },
+      ],
+      brief: 'A walnut-framed back wall with illuminated oak shelving, yellow lacquer shelf edges and the brand’s signature arched cabinet doors, paired with a white lacquer gondola topped by a two-tier illuminated walnut riser on lemon-shaped supports, with lit display storage below. I managed it from build drawings and client approval through fabrication, installation and close-out.',
+      shots: [
+        { id: 'adp-1', label: 'Back wall and fragrance gondola', src: 'photos/adp-1.jpg', ratio: '4/5' },
+        { id: 'adp-2', label: 'Arched cabinet doors and illuminated shelving', src: 'photos/adp-2.jpg', ratio: '4/5' },
+        { id: 'adp-3', label: 'Back wall shelving, merchandised', src: 'photos/adp-3.jpg', ratio: '4/5' },
+        { id: 'adp-4', label: 'Gondola detail: tiered riser and lit display', src: 'photos/adp-4.jpg', ratio: '4/5' },
+      ],
+      process: [
+        { id: 'adp-p1', label: 'Back wall completed and lit in our shop', src: 'photos/adp-p1.jpg', ratio: '3/4' },
+        { id: 'adp-p2', label: 'Shelving detail: oak veneer and LED-lit lacquer shelves', src: 'photos/adp-p2.jpg', ratio: '3/4' },
+        { id: 'adp-p3', label: 'Gondola finished in the shop, riser on lemon supports', src: 'photos/adp-p3.jpg', ratio: '3/4' },
+        { id: 'adp-p4', label: 'Gondola lighting and drawers tested before shipping', src: 'photos/adp-p4.jpg', ratio: '3/4' },
+      ],
+    };
+
+    const list = [
+      gucciHeraldSquare,
+      mjHeraldSquare,
+      carolinaHerrera,
+      dgFashionValley,
+      acquaDiParma,
+      dgLenox,
+      chWillowbrook,
+      marcJacobs,
+      dgToronto,
+      burberryHer,
+      burberryTrolley,
+      gucciCoty,
+      cotySdm,
+    ];
+
+    const i = Math.max(0, list.findIndex((x) => x.id === (this.state.brandId || 'gucci-hs')));
+    const prev = list[(i - 1 + list.length) % list.length];
+    const next = list[(i + 1) % list.length];
+    return {
+      b: { ...list[i], shots: list[i].shots.map((x) => ({ ratio: '3/4', ...x })), process: list[i].process.map((x) => ({ ratio: '3/4', ...x })) },
+      hasProcess: list[i].process.length > 0,
+      hasShots: list[i].shots.length > 0,
+      prev, next,
+      prevHref: `Project-Management-Brand.dc.html?brand=${prev.id}`,
+      nextHref: `Project-Management-Brand.dc.html?brand=${next.id}`,
+    };
+  }
+}
+</script>
+</body>
+</html>

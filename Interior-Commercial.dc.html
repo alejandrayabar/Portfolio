@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    body { margin: 0; background: #F7F4D5; }
+    a { color: #0A3323; }
+    a:hover { color: #105666; }
+  
+    /* responsive */
+    @media (max-width: 1024px) { .r-g3 { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 760px) {
+      .r-head { padding: 20px !important; flex-wrap: wrap; gap: 12px; }
+      .r-nav { gap: 20px !important; }
+      .r-px { padding-left: 20px !important; padding-right: 20px !important; }
+      .r-g2, .r-g3 { grid-template-columns: 1fr !important; }
+      .r-bento { grid-template-columns: 1fr !important; grid-auto-rows: auto !important; gap: 16px !important; }
+      .r-bento > * { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/3; }
+      .r-stack { flex-direction: column !important; gap: 28px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
+      .r-stack > * { width: 100%; }
+      .r-ctext { padding: 0 !important; }
+      .r-wrap { white-space: normal !important; }
+      .r-hide { display: none !important; }
+      .r-home { height: auto !important; min-height: 100vh; }
+      .r-aside { width: 100% !important; margin-bottom: 0 !important; }
+      .r-main { min-width: 0 !important; padding: 36px 20px !important; }
+      .r-tile { min-height: 420px !important; }
+      .r-tall { min-height: 320px !important; }
+    }
+  
+    /* protect photos */
+    img, image-slot { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; background:#F7F4D5; display:flex; flex-direction:column;">
+
+  <header class="r-head r-px" style="display:flex; align-items:center; justify-content:space-between; padding:36px 56px;">
+    <a href="Home.dc.html" style="font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:1px; text-decoration:none;">Alejandra Yábar</a>
+    <nav class="r-nav" style="display:flex; gap:40px;">
+      <a href="Portfolio.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; border-bottom:1px solid #0A3323; padding-bottom:2px;">Portfolio</a>
+      <a href="Resume.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Resume</a>
+      <a href="Contact.dc.html" style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; text-decoration:none;" style-hover="color:#105666;">Contact</a>
+    </nav>
+  </header>
+
+  <div class="r-px" style="padding:8px 56px 0; display:flex; align-items:center; justify-content:space-between;">
+    <a href="Interior-Design.dc.html" style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:#D3968C;">&larr; Interior Design</a>
+    <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#839958;">01 / 03</span>
+  </div>
+
+  <div class="r-px" style="position:relative; padding:40px 56px 72px; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box; overflow:hidden;">
+    <span style="position:absolute; top:-18px; right:56px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:400; font-size:clamp(120px,16vw,240px); color:#0A3323; opacity:0.05; line-height:1; pointer-events:none;">01</span>
+    <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#839958;">Interior Design</span>
+    <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(48px,7vw,96px); color:#0A3323; margin:16px 0 0; line-height:1;">Commercial</h1>
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin-top:32px; flex-wrap:wrap;">
+      <div style="width:64px; height:1px; background:#D3968C;"></div>
+      <p style="font-family:'Jost',sans-serif; font-size:15px; line-height:1.7; color:#0A3323; max-width:520px; margin:0; opacity:0.85;">Restaurants, hotels, and bars designed to shape how guests move through a space and remember it after they leave.</p>
+    </div>
+  </div>
+
+  <div style="flex:1; display:flex; flex-direction:column;">
+    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+      <div class="r-px r-stack" style="display:flex; align-items:center; gap:0; border-top:1px solid rgba(10,51,35,0.12); padding:80px 56px; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box; flex-direction:{{ p.flexDirection }};">
+        <div style="flex:1;">
+          <image-slot id="commercial-{{ p.id }}" shape="rect" placeholder="Drop photo" src="{{ p.cover }}" style="width:100%; aspect-ratio:3/2; box-shadow:0 24px 48px -24px rgba(10,51,35,0.35);"></image-slot>
+        </div>
+        <div class="r-px" style="flex:1; padding:0 72px;">
+          <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#D3968C;">{{ p.index }}</span>
+          <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(28px,3.4vw,44px); color:#0A3323; margin:14px 0 14px; line-height:1.15;">{{ p.name }}</h2>
+          <p style="font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#105666; margin:0 0 24px;">{{ p.place }} &middot; {{ p.year }}</p>
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-top:8px;">
+            <sc-for list="{{ p.thumbs }}" as="t" hint-placeholder-count="3">
+              <image-slot id="commercial-{{ t.id }}" shape="rect" placeholder="Render" src="{{ t.src }}" style="width:100%; aspect-ratio:3/2;"></image-slot>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div class="r-px" style="border-top:1px solid rgba(10,51,35,0.12); padding:48px 56px; max-width:1400px; margin:0 auto; width:100%; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <span style="font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#839958;">Next Discipline</span>
+    <a href="Interior-Residential.dc.html" style="display:flex; align-items:center; gap:12px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:28px; text-decoration:none; color:#0A3323;" style-hover="color:#105666;">Residential <span style="font-family:'Jost',sans-serif; font-size:16px;">&#8594;</span></a>
+  </div>
+
+  <footer style="text-align:center; padding:28px; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:#105666;">
+    &copy; 2026 Alejandra Yábar
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      projects: [
+        { id: 'amaru', cover: 'photos/int/amaru-1.jpg', thumbs: [{ id: 'amaru-t2', src: 'photos/int/amaru-2.jpg' }, { id: 'amaru-t3', src: 'photos/int/amaru-3.jpg' }, { id: 'amaru-t4', src: 'photos/int/amaru-4.jpg' }], name: 'Amaru Restaurant', place: 'Sicuani, Cusco', year: '2020', index: '01', flexDirection: 'row' },
+        { id: 'maytaq', cover: 'photos/int/maytaq-1.jpg', thumbs: [{ id: 'maytaq-t3', src: 'photos/int/maytaq-3.jpg' }, { id: 'maytaq-t6', src: 'photos/int/maytaq-6.jpg' }, { id: 'maytaq-t4', src: 'photos/int/maytaq-4.jpg' }], name: 'Terrace — Maytaq Wasin Hotel', place: 'Centro Histórico, Cusco', year: '2021', index: '02', flexDirection: 'row-reverse' },
+        { id: 'draft-bar', cover: 'photos/int/draft-bar-1.jpg', thumbs: [{ id: 'draft-bar-t2', src: 'photos/int/draft-bar-2.jpg' }, { id: 'draft-bar-t3', src: 'photos/int/draft-bar-3.jpg' }, { id: 'draft-bar-t5', src: 'photos/int/draft-bar-5.jpg' }], name: 'Draft Bar El Conejo', place: 'Centro Histórico, Cusco', year: '2022', index: '03', flexDirection: 'row' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
